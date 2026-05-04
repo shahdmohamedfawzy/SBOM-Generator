@@ -1,0 +1,11 @@
+typer
+requests
+toml
+lxml
+networkx
+matplotlib
+cyclonedx-bom
+jsonschema
+reportlab
+nvdlib
+graphviz

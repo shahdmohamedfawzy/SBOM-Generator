@@ -1,0 +1,251 @@
+import os
+import re
+import toml
+import json
+import requests
+from models import Package, DependencyNode
+from parsers.base import BaseParser
+from license_utils import map_to_spdx, detect_license_from_files
+
+PYPI_API = "https://pypi.org/pypi/{name}/{version}/json"
+PYPI_LATEST = "https://pypi.org/pypi/{name}/json"
+
+
+class PythonParser(BaseParser):
+
+    def detect(self, directory: str) -> bool:
+        indicators = [
+            "requirements.txt", "pyproject.toml",
+            "Pipfile", "Pipfile.lock", "uv.lock"
+        ]
+        for f in indicators:
+            if os.path.exists(os.path.join(directory, f)):
+                return True
+        for f in os.listdir(directory):
+            if f.endswith(".py"):
+                return True
+        return False
+
+    def parse(self, directory: str) -> tuple:
+        from license_utils import detect_license_from_files
+        packages = []
+
+        if os.path.exists(os.path.join(directory, "Pipfile.lock")):
+            packages = self._parse_pipfile_lock(directory)
+        elif os.path.exists(os.path.join(directory, "uv.lock")):
+            packages = self._parse_uv_lock(directory)
+        elif os.path.exists(os.path.join(directory, "requirements.txt")):
+            packages = self._parse_requirements_txt(directory)
+        elif os.path.exists(os.path.join(directory, "pyproject.toml")):
+            packages = self._parse_pyproject_toml(directory)
+        else:
+            packages = self._parse_imports(directory)
+
+        enriched = [self._enrich(p) for p in packages]
+
+        # try to detect license from local files as fallback
+        local_license = detect_license_from_files(directory)
+        for p in enriched:
+            if not p.license or p.license == "NOASSERTION":
+                if local_license:
+                    p.license = local_license
+
+        root = self._resolve_transitive(enriched)
+        all_packages = self._flatten(root)
+        return all_packages, root
+    
+
+    def _parse_requirements_txt(self, directory: str) -> list:
+        packages = []
+        path = os.path.join(directory, "requirements.txt")
+        with open(path) as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#") or line.startswith("-"):
+                    continue
+                name, version = self._parse_requirement_line(line)
+                if name:
+                    packages.append(Package(
+                        name=name,
+                        version=version,
+                        ecosystem="pypi",
+                        is_direct=True
+                    ))
+        return packages
+
+    def _parse_requirement_line(self, line: str) -> tuple:
+        match = re.match(r'^([A-Za-z0-9_\-\.]+)\s*([><=~!]+.*)?$', line)
+        if match:
+            name = match.group(1)
+            version_constraint = match.group(2) or ""
+            pinned = re.search(r'==([^\s,]+)', version_constraint)
+            version = pinned.group(1) if pinned else self._get_latest_version(name)
+            return name, version
+        return None, None
+
+    def _parse_pipfile_lock(self, directory: str) -> list:
+        packages = []
+        path = os.path.join(directory, "Pipfile.lock")
+        with open(path) as f:
+            data = json.load(f)
+        for section in ["default", "develop"]:
+            for name, info in data.get(section, {}).items():
+                version = info.get("version", "").lstrip("=")
+                packages.append(Package(
+                    name=name,
+                    version=version,
+                    ecosystem="pypi",
+                    is_direct=True
+                ))
+        return packages
+
+    def _parse_uv_lock(self, directory: str) -> list:
+        packages = []
+        path = os.path.join(directory, "uv.lock")
+        with open(path) as f:
+            data = toml.load(f)
+        for pkg in data.get("package", []):
+            packages.append(Package(
+                name=pkg.get("name", ""),
+                version=pkg.get("version", ""),
+                ecosystem="pypi",
+                is_direct=True
+            ))
+        return packages
+
+    def _parse_pyproject_toml(self, directory: str) -> list:
+        packages = []
+        path = os.path.join(directory, "pyproject.toml")
+        with open(path) as f:
+            data = toml.load(f)
+        deps = (
+            data.get("project", {}).get("dependencies", []) or
+            list(data.get("tool", {}).get("poetry", {}).get("dependencies", {}).keys())
+        )
+        for dep in deps:
+            if isinstance(dep, str):
+                name, version = self._parse_requirement_line(dep)
+            else:
+                name, version = dep, self._get_latest_version(dep)
+            if name and name.lower() != "python":
+                packages.append(Package(
+                    name=name,
+                    version=version,
+                    ecosystem="pypi",
+                    is_direct=True
+                ))
+        return packages
+
+    def _parse_imports(self, directory: str) -> list:
+        found = set()
+        for root, _, files in os.walk(directory):
+            for fname in files:
+                if fname.endswith(".py"):
+                    try:
+                        with open(os.path.join(root, fname), errors="ignore") as f:
+                            for line in f:
+                                m = re.match(r'^\s*(?:import|from)\s+([a-zA-Z0-9_]+)', line)
+                                if m:
+                                    found.add(m.group(1))
+                    except Exception:
+                        pass
+        stdlib = self._get_stdlib_modules()
+        packages = []
+        for name in found:
+            if name not in stdlib:
+                version = self._get_latest_version(name)
+                if version and version != "unknown":
+                    packages.append(Package(
+                        name=name,
+                        version=version,
+                        ecosystem="pypi",
+                        is_direct=True
+                    ))
+        return packages
+
+    def _get_stdlib_modules(self) -> set:
+        import sys
+        return set(sys.stdlib_module_names)
+
+    def _get_latest_version(self, name: str) -> str:
+        try:
+            r = requests.get(PYPI_LATEST.format(name=name), timeout=5)
+            if r.status_code == 200:
+                return r.json()["info"]["version"]
+        except Exception:
+            pass
+        return "unknown"
+
+    def _enrich(self, package: Package) -> Package:
+        try:
+            url = PYPI_API.format(name=package.name, version=package.version)
+            r = requests.get(url, timeout=5)
+            if r.status_code == 200:
+                info = r.json()["info"]
+                raw_license = info.get("license") or ""
+                package.license = map_to_spdx(raw_license) if raw_license else "NOASSERTION"
+                package.homepage = info.get("home_page") or info.get("project_url")
+                package.maintainer = info.get("maintainer") or info.get("author")
+                package.download_url = f"https://pypi.org/project/{package.name}/{package.version}/"
+                urls = r.json().get("urls", [])
+                for u in urls:
+                    if u.get("packagetype") == "sdist":
+                        package.checksum_sha256 = u.get("digests", {}).get("sha256")
+                        break
+        except Exception:
+            pass
+        return package
+
+    def _resolve_transitive(self, packages: list) -> DependencyNode:
+        visited = {}
+
+        def build_node(name: str, version: str, depth: int) -> DependencyNode:
+            key = f"{name}=={version}"
+            if key in visited:
+                return visited[key]
+
+            pkg = next((p for p in packages if p.name.lower() == name.lower()), None)
+            if not pkg:
+                pkg = Package(name=name, version=version, ecosystem="pypi")
+                pkg = self._enrich(pkg)
+
+            node = DependencyNode(package=pkg, depth=depth)
+            visited[key] = node
+
+            try:
+                url = PYPI_API.format(name=name, version=version)
+                r = requests.get(url, timeout=5)
+                if r.status_code == 200:
+                    requires = r.json()["info"].get("requires_dist") or []
+                    for req in requires:
+                        req = req.split(";")[0].strip()
+                        dep_name, dep_version = self._parse_requirement_line(req)
+                        if dep_name and depth < 3:  # limit depth to avoid infinite loops
+                            child = build_node(dep_name, dep_version, depth + 1)
+                            node.dependencies.append(child)
+            except Exception:
+                pass
+
+            return node
+
+        root_pkg = Package(name="root", version="0.0.0", ecosystem="pypi")
+        root = DependencyNode(package=root_pkg, depth=0)
+        for p in packages:
+            child = build_node(p.name, p.version, 1)
+            root.dependencies.append(child)
+
+        return root
+
+    def _flatten(self, node: DependencyNode, seen=None) -> list:
+        if seen is None:
+            seen = set()
+        result = []
+        key = f"{node.package.name}=={node.package.version}"
+        if key in seen:
+            return result
+        seen.add(key)
+        if node.package.name != "root":
+            result.append(node.package)
+        for child in node.dependencies:
+            result.extend(self._flatten(child, seen))
+        return result

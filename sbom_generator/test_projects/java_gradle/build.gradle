@@ -1,0 +1,79 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.example'
+version = '1.0.0'
+sourceCompatibility = '11'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+    // ===========================
+    // Spring Framework
+    // ===========================
+    implementation 'org.springframework:spring-core:5.3.20'
+    implementation 'org.springframework:spring-web:5.3.20'
+    implementation 'org.springframework.boot:spring-boot-starter-web:2.7.12'
+
+    // ===========================
+    // Jackson JSON
+    // ===========================
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.14.2'
+    implementation 'com.fasterxml.jackson.core:jackson-core:2.14.2'
+
+    // ===========================
+    // Logging (known CVE - log4shell)
+    // ===========================
+    implementation 'org.apache.logging.log4j:log4j-core:2.14.1'
+    implementation 'org.apache.logging.log4j:log4j-api:2.14.1'
+
+    // ===========================
+    // Database
+    // ===========================
+    implementation 'org.postgresql:postgresql:42.5.4'
+    implementation 'org.hibernate:hibernate-core:5.6.15.Final'
+    implementation 'com.h2database:h2:2.1.214'
+
+    // ===========================
+    // HTTP Client
+    // ===========================
+    implementation 'org.apache.httpcomponents:httpclient:4.5.14'
+    implementation 'com.squareup.okhttp3:okhttp:4.10.0'
+
+    // ===========================
+    // Utilities
+    // ===========================
+    implementation 'commons-lang:commons-lang:2.6'
+    implementation 'commons-io:commons-io:2.11.0'
+    implementation 'com.google.guava:guava:31.1-jre'
+
+    // ===========================
+    // Security (known CVEs)
+    // ===========================
+    implementation 'org.apache.struts:struts2-core:2.5.30'
+    implementation 'commons-collections:commons-collections:3.2.1'
+
+    // ===========================
+    // Test scope (should be SKIPPED)
+    // ===========================
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.9.2'
+    testImplementation 'org.mockito:mockito-core:5.3.1'
+
+    // ===========================
+    // Runtime only
+    // ===========================
+    runtimeOnly 'org.slf4j:slf4j-api:2.0.7'
+}
+
+application {
+    mainClass = 'com.example.Main'
+}
+
+test {
+    useJUnitPlatform()
+}
