@@ -3,12 +3,14 @@ import re
 import toml
 import json
 import requests
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from models import Package, DependencyNode
 from parsers.base import BaseParser
 from license_utils import map_to_spdx, detect_license_from_files
 
 PYPI_API = "https://pypi.org/pypi/{name}/{version}/json"
 PYPI_LATEST = "https://pypi.org/pypi/{name}/json"
+MAX_WORKERS = 10
 
 
 class PythonParser(BaseParser):
@@ -27,7 +29,7 @@ class PythonParser(BaseParser):
         return False
 
     def parse(self, directory: str) -> tuple:
-        from license_utils import detect_license_from_files
+        from rich.progress import Progress, SpinnerColumn, TextColumn, BarColumn, TaskProgressColumn
         packages = []
 
         if os.path.exists(os.path.join(directory, "Pipfile.lock")):
@@ -41,19 +43,63 @@ class PythonParser(BaseParser):
         else:
             packages = self._parse_imports(directory)
 
-        enriched = [self._enrich(p) for p in packages]
+        # parallel enrichment
+        enriched = [None] * len(packages)
+        with Progress(
+            SpinnerColumn(),
+            TextColumn("[bold blue]Enriching packages..."),
+            BarColumn(),
+            TaskProgressColumn(),
+            TextColumn("[cyan]{task.fields[package]}"),
+        ) as progress:
+            task = progress.add_task(
+                "Enriching",
+                total=len(packages),
+                package=""
+            )
+            with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+                future_to_index = {
+                    executor.submit(self._enrich, p): i
+                    for i, p in enumerate(packages)
+                }
+                for future in as_completed(future_to_index):
+                    i = future_to_index[future]
+                    enriched[i] = future.result()
+                    progress.update(task, package=enriched[i].name)
+                    progress.advance(task)
 
-        # try to detect license from local files as fallback
+        # license fallback from local files
         local_license = detect_license_from_files(directory)
         for p in enriched:
             if not p.license or p.license == "NOASSERTION":
                 if local_license:
                     p.license = local_license
 
-        root = self._resolve_transitive(enriched)
+        # transitive resolution with progress
+        with Progress(
+            SpinnerColumn(),
+            TextColumn("[bold blue]Resolving transitive dependencies..."),
+            BarColumn(),
+            TaskProgressColumn(),
+            TextColumn("[cyan]{task.fields[package]}"),
+        ) as progress:
+            task = progress.add_task(
+                "Resolving",
+                total=len(enriched),
+                package=""
+            )
+            self._progress = progress
+            self._task = task
+            root = self._resolve_transitive(enriched)
+
         all_packages = self._flatten(root)
+
+        direct_names = {p.name.lower() for p in packages}
+        for p in all_packages:
+            if p.name.lower() in direct_names:
+                p.is_direct = True
+
         return all_packages, root
-    
 
     def _parse_requirements_txt(self, directory: str) -> list:
         packages = []
@@ -74,14 +120,55 @@ class PythonParser(BaseParser):
         return packages
 
     def _parse_requirement_line(self, line: str) -> tuple:
-        match = re.match(r'^([A-Za-z0-9_\-\.]+)\s*([><=~!]+.*)?$', line)
-        if match:
-            name = match.group(1)
-            version_constraint = match.group(2) or ""
-            pinned = re.search(r'==([^\s,]+)', version_constraint)
-            version = pinned.group(1) if pinned else self._get_latest_version(name)
-            return name, version
-        return None, None
+        # remove any extras like package[extra]
+        line = re.sub(r'\[.*?\]', '', line).strip()
+
+        match = re.match(r'^([A-Za-z0-9_\-\.]+)\s*([><=~!^*].*)?$', line)
+        if not match:
+            return None, None
+
+        name = match.group(1).strip()
+        version_constraint = (match.group(2) or "").strip()
+
+        if not version_constraint:
+            return name, self._get_latest_version(name)
+
+        # case 1: pinned exact version ==1.0.0
+        pinned = re.search(r'==([^\s,]+)', version_constraint)
+        if pinned:
+            return name, pinned.group(1)
+
+        # case 2: caret ^1.2.3
+        caret = re.match(r'^\^([0-9]+\.[0-9]+\.[0-9]+)', version_constraint)
+        if caret:
+            return name, caret.group(1)
+
+        # case 3: wildcard 1.0.*
+        wildcard = re.match(r'^([0-9]+(?:\.[0-9]+)*)\.?\*', version_constraint)
+        if wildcard:
+            base = wildcard.group(1)
+            return name, base + ".0" if base.count(".") < 2 else base
+
+        # case 4: tilde ~=1.2.3
+        tilde = re.search(r'~=([^\s,]+)', version_constraint)
+        if tilde:
+            return name, tilde.group(1)
+
+        # case 5: >= lower bound
+        lower = re.search(r'>=([^\s,!]+)', version_constraint)
+        if lower:
+            return name, lower.group(1)
+
+        # case 6: > without =
+        greater = re.search(r'>([^\s,=!]+)', version_constraint)
+        if greater:
+            return name, greater.group(1)
+
+        # case 7: != exclusion only
+        if version_constraint.startswith("!="):
+            return name, self._get_latest_version(name)
+
+        return name, self._get_latest_version(name)
 
     def _parse_pipfile_lock(self, directory: str) -> list:
         packages = []
@@ -169,7 +256,7 @@ class PythonParser(BaseParser):
 
     def _get_latest_version(self, name: str) -> str:
         try:
-            r = requests.get(PYPI_LATEST.format(name=name), timeout=5)
+            r = requests.get(PYPI_LATEST.format(name=name), timeout=3)
             if r.status_code == 200:
                 return r.json()["info"]["version"]
         except Exception:
@@ -179,7 +266,7 @@ class PythonParser(BaseParser):
     def _enrich(self, package: Package) -> Package:
         try:
             url = PYPI_API.format(name=package.name, version=package.version)
-            r = requests.get(url, timeout=5)
+            r = requests.get(url, timeout=3)
             if r.status_code == 200:
                 info = r.json()["info"]
                 raw_license = info.get("license") or ""
@@ -196,36 +283,95 @@ class PythonParser(BaseParser):
             pass
         return package
 
+    def _fetch_transitive(self, name: str, version: str) -> list:
+        """Fetch transitive dependencies for a package from PyPI in a thread."""
+        try:
+            url = PYPI_API.format(name=name, version=version)
+            r = requests.get(url, timeout=3)
+            if r.status_code == 200:
+                return r.json()["info"].get("requires_dist") or []
+        except Exception:
+            pass
+        return []
+
     def _resolve_transitive(self, packages: list) -> DependencyNode:
         visited = {}
+        version_registry = {}
+        self.conflicts = []
+        self.cycles = []
+        current_path = []
 
         def build_node(name: str, version: str, depth: int) -> DependencyNode:
             key = f"{name}=={version}"
+
+            # cycle detection
+            if name.lower() in [p.lower() for p in current_path]:
+                cycle_msg = f"Cycle detected: {' -> '.join(current_path)} -> {name}"
+                if cycle_msg not in self.cycles:
+                    self.cycles.append(cycle_msg)
+                if key in visited:
+                    return visited[key]
+
             if key in visited:
                 return visited[key]
 
-            pkg = next((p for p in packages if p.name.lower() == name.lower()), None)
+            # version conflict detection
+            name_lower = name.lower()
+            if name_lower not in version_registry:
+                version_registry[name_lower] = set()
+            version_registry[name_lower].add(version)
+
+            if len(version_registry[name_lower]) > 1:
+                conflict_msg = (
+                    f"Version conflict: {name} required as "
+                    f"{', '.join(version_registry[name_lower])}"
+                )
+                if conflict_msg not in self.conflicts:
+                    self.conflicts.append(conflict_msg)
+
+            pkg = next((p for p in packages if p.name.lower() == name_lower), None)
             if not pkg:
                 pkg = Package(name=name, version=version, ecosystem="pypi")
                 pkg = self._enrich(pkg)
 
+            pkg.is_direct = (depth == 1)
             node = DependencyNode(package=pkg, depth=depth)
             visited[key] = node
 
-            try:
-                url = PYPI_API.format(name=name, version=version)
-                r = requests.get(url, timeout=5)
-                if r.status_code == 200:
-                    requires = r.json()["info"].get("requires_dist") or []
-                    for req in requires:
-                        req = req.split(";")[0].strip()
-                        dep_name, dep_version = self._parse_requirement_line(req)
-                        if dep_name and depth < 3:  # limit depth to avoid infinite loops
-                            child = build_node(dep_name, dep_version, depth + 1)
-                            node.dependencies.append(child)
-            except Exception:
-                pass
+            # update progress for direct dependencies only
+            if hasattr(self, '_progress') and depth == 1:
+                self._progress.update(self._task, package=name)
+                self._progress.advance(self._task)
 
+            current_path.append(name)
+
+            if depth < 3:
+                requires = self._fetch_transitive(name, version)
+                # fetch all sub-dependencies in parallel
+                sub_deps = []
+                for req in requires:
+                    req = req.split(";")[0].strip()
+                    dep_name, dep_version = self._parse_requirement_line(req)
+                    if dep_name:
+                        sub_deps.append((dep_name, dep_version))
+
+                # parallel fetch for next level
+                if sub_deps and depth < 2:
+                    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+                        futures = {
+                            executor.submit(
+                                self._fetch_transitive, dn, dv
+                            ): (dn, dv)
+                            for dn, dv in sub_deps
+                        }
+                        for future in as_completed(futures):
+                            pass  # pre-warm cache only
+
+                for dep_name, dep_version in sub_deps:
+                    child = build_node(dep_name, dep_version, depth + 1)
+                    node.dependencies.append(child)
+
+            current_path.pop()
             return node
 
         root_pkg = Package(name="root", version="0.0.0", ecosystem="pypi")

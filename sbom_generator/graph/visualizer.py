@@ -2,7 +2,9 @@ import networkx as nx
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
 from models import DependencyNode
+import os
 
 SEVERITY_COLORS = {
     "CRITICAL": "#d32f2f",
@@ -15,6 +17,7 @@ SEVERITY_COLORS = {
 
 
 def build_graph(root: DependencyNode) -> nx.DiGraph:
+    """Build a NetworkX directed graph from the dependency tree."""
     G = nx.DiGraph()
 
     def add_edges(node: DependencyNode, seen: set):
@@ -31,11 +34,36 @@ def build_graph(root: DependencyNode) -> nx.DiGraph:
     return G
 
 
+def build_adjacency_list(root: DependencyNode) -> dict:
+    """
+    Build and return an adjacency list representation of the dependency tree.
+    Format: { package_name: [dependency1, dependency2, ...] }
+    """
+    adjacency = {}
+
+    def traverse(node: DependencyNode, seen: set):
+        name = f"{node.package.name}@{node.package.version}"
+        if name in seen:
+            return
+        seen.add(name)
+        adjacency[name] = [
+            f"{child.package.name}@{child.package.version}"
+            for child in node.dependencies
+        ]
+        for child in node.dependencies:
+            traverse(child, seen)
+
+    traverse(root, set())
+    return adjacency
+
+
 def visualize(root: DependencyNode, output_path: str = "dependency_graph.pdf",
               vulnerabilities: dict = None):
     """
-    root: DependencyNode — the root of the dependency tree
-    output_path: where to save the graph (pdf or html)
+    Generate and save a dependency graph visualization.
+
+    root: DependencyNode — root of the dependency tree
+    output_path: path to save — .pdf or .html
     vulnerabilities: dict mapping package name -> severity string
     """
     G = build_graph(root)
@@ -44,6 +72,17 @@ def visualize(root: DependencyNode, output_path: str = "dependency_graph.pdf",
         print("No dependencies to visualize.")
         return
 
+    # determine output format from extension
+    ext = os.path.splitext(output_path)[1].lower()
+
+    if ext == ".html":
+        _generate_html(G, output_path, vulnerabilities)
+    else:
+        _generate_pdf(G, output_path, vulnerabilities)
+
+
+def _generate_pdf(G: nx.DiGraph, output_path: str, vulnerabilities: dict = None):
+    """Generate a PDF dependency graph using matplotlib."""
     plt.figure(figsize=(24, 16))
 
     # try graphviz layout first, fall back to spring layout
@@ -83,8 +122,7 @@ def visualize(root: DependencyNode, output_path: str = "dependency_graph.pdf",
 
     plt.title("Dependency Graph", fontsize=18, fontweight="bold")
 
-    # add legend
-    from matplotlib.patches import Patch
+    # legend
     legend_elements = [
         Patch(facecolor="#d32f2f", label="CRITICAL"),
         Patch(facecolor="#f57c00", label="HIGH"),
@@ -93,13 +131,161 @@ def visualize(root: DependencyNode, output_path: str = "dependency_graph.pdf",
         Patch(facecolor="#1976d2", label="No vulnerability"),
     ]
     plt.legend(handles=legend_elements, loc="upper left", fontsize=9)
-
     plt.tight_layout()
-
-    if output_path.endswith(".pdf"):
-        plt.savefig(output_path, format="pdf", bbox_inches="tight")
-    else:
-        plt.savefig(output_path, bbox_inches="tight")
-
+    plt.savefig(output_path, format="pdf", bbox_inches="tight")
     plt.close()
-    print(f"Dependency graph saved to {output_path}")
+    print(f"Dependency graph (PDF) saved to {output_path}")
+
+
+def _generate_html(G: nx.DiGraph, output_path: str, vulnerabilities: dict = None):
+    """Generate an interactive HTML dependency graph."""
+
+    # build nodes and edges for HTML
+    nodes = []
+    edges = []
+
+    for node in G.nodes:
+        pkg_name = node.split("\n")[0]
+        pkg_version = node.split("\n")[1] if "\n" in node else ""
+        if vulnerabilities and pkg_name in vulnerabilities:
+            severity = vulnerabilities[pkg_name]
+            color = SEVERITY_COLORS.get(severity, "#1976d2")
+        else:
+            color = "#1976d2"
+        nodes.append({
+            "id": node,
+            "label": f"{pkg_name}\n{pkg_version}",
+            "color": color
+        })
+
+    for src, dst in G.edges:
+        edges.append({"from": src, "to": dst})
+
+    # generate HTML with vis.js
+    nodes_js = str([
+        {
+            "id": i,
+            "label": n["label"],
+            "color": n["color"],
+            "font": {"color": "white", "size": 12},
+            "shape": "box"
+        }
+        for i, n in enumerate(nodes)
+    ]).replace("True", "true").replace("False", "false")
+
+    node_index = {n["id"]: i for i, n in enumerate(nodes)}
+
+    edges_js = str([
+        {
+            "from": node_index.get(e["from"], 0),
+            "to": node_index.get(e["to"], 0),
+            "arrows": "to"
+        }
+        for e in edges
+        if e["from"] in node_index and e["to"] in node_index
+    ]).replace("True", "true").replace("False", "false")
+
+    html_content = f"""<!DOCTYPE html>
+<html>
+<head>
+    <title>Dependency Graph</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.min.css"/>
+    <style>
+        body {{
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #1e1e2e;
+            color: white;
+        }}
+        h1 {{
+            text-align: center;
+            padding: 20px;
+            color: #cdd6f4;
+            font-size: 24px;
+        }}
+        #graph {{
+            width: 100%;
+            height: 85vh;
+            border: 1px solid #444;
+        }}
+        .legend {{
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 10px;
+            flex-wrap: wrap;
+        }}
+        .legend-item {{
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }}
+        .legend-color {{
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+        }}
+    </style>
+</head>
+<body>
+    <h1>Dependency Graph</h1>
+    <div class="legend">
+        <div class="legend-item">
+            <div class="legend-color" style="background:#d32f2f"></div>CRITICAL
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background:#f57c00"></div>HIGH
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background:#fbc02d"></div>MEDIUM
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background:#388e3c"></div>LOW
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background:#1976d2"></div>No vulnerability
+        </div>
+    </div>
+    <div id="graph"></div>
+    <script>
+        var nodes = new vis.DataSet({nodes_js});
+        var edges = new vis.DataSet({edges_js});
+        var container = document.getElementById('graph');
+        var data = {{ nodes: nodes, edges: edges }};
+        var options = {{
+            layout: {{
+                hierarchical: {{
+                    direction: 'UD',
+                    sortMethod: 'directed',
+                    levelSeparation: 120,
+                    nodeSpacing: 150
+                }}
+            }},
+            physics: {{ enabled: false }},
+            edges: {{
+                arrows: {{ to: {{ enabled: true }} }},
+                color: {{ color: '#aaaaaa' }},
+                smooth: {{ type: 'cubicBezier' }}
+            }},
+            nodes: {{
+                borderWidth: 1,
+                borderWidthSelected: 3,
+                chosen: true
+            }},
+            interaction: {{
+                hover: true,
+                zoomView: true,
+                dragView: true
+            }}
+        }};
+        new vis.Network(container, data, options);
+    </script>
+</body>
+</html>"""
+
+    with open(output_path, "w", encoding="utf-8") as f:
+        f.write(html_content)
+    print(f"Dependency graph (HTML) saved to {output_path}")

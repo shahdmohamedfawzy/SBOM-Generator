@@ -55,8 +55,40 @@ def _make_dependencies(node: DependencyNode, seen=None) -> list:
     return result
 
 
+
+def _make_flat_dependencies(packages: list) -> list:
+    """
+    Generate a flat dependency list — all components listed at the same level
+    without nesting. Each component simply lists what it depends on by purl.
+    """
+    result = []
+    seen = set()
+    for p in packages:
+        if p.name == "root":
+            continue
+        purl = _make_purl(p)
+        if purl not in seen:
+            seen.add(purl)
+            result.append({
+                "ref": purl,
+                "dependsOn": []
+            })
+    return result
+
+
 def generate_json(packages: list, root: DependencyNode,
-                  vulnerabilities: list, output_path: str):
+                  vulnerabilities: list, output_path: str,
+                  flat: bool = False):
+    """
+    Generate CycloneDX 1.7 SBOM in JSON format.
+    flat=False → hierarchical dependency tree (default)
+    flat=True  → flat list of all components
+    """
+    if flat:
+        deps = _make_flat_dependencies(packages)
+    else:
+        deps = _make_dependencies(root)
+
     bom = {
         "bomFormat": "CycloneDX",
         "specVersion": CYCLONEDX_SCHEMA_VERSION,
@@ -75,7 +107,7 @@ def generate_json(packages: list, root: DependencyNode,
         "components": [
             _make_component(p) for p in packages if p.name != "root"
         ],
-        "dependencies": _make_dependencies(root),
+        "dependencies": deps,
         "vulnerabilities": [
             {
                 "id": v.cve_id,
@@ -109,6 +141,7 @@ def generate_json(packages: list, root: DependencyNode,
 
     with open(output_path, "w") as f:
         json.dump(bom, f, indent=2)
+    print(f"CycloneDX JSON saved to {output_path}")
 
     # validate after generation
     is_valid, errors = validate_sbom_json(output_path)
@@ -116,12 +149,10 @@ def generate_json(packages: list, root: DependencyNode,
         print(f"CycloneDX JSON validation passed ✓")
     else:
         print(f"CycloneDX JSON validation warnings:")
-        for err in errors[:5]:  # show first 5 errors only
+        for err in errors[:5]:
             print(f"  - {err}")
+
             
-    print(f"CycloneDX JSON saved to {output_path}")
-
-
 def generate_xml(packages: list, root: DependencyNode,
                  vulnerabilities: list, output_path: str):
     nsmap = {None: CYCLONEDX_XMLNS}

@@ -2,11 +2,13 @@ import os
 import re
 import requests
 from lxml import etree
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from models import Package, DependencyNode
 from parsers.base import BaseParser
 
 MAVEN_API = "https://search.maven.org/solrsearch/select?q=g:{group}+AND+a:{artifact}&rows=1&wt=json"
 MAVEN_POM = "https://repo1.maven.org/maven2/{group_path}/{artifact}/{version}/{artifact}-{version}.pom"
+MAX_WORKERS = 10
 
 
 class JavaParser(BaseParser):
@@ -22,6 +24,7 @@ class JavaParser(BaseParser):
         return False
 
     def parse(self, directory: str) -> tuple:
+        from rich.progress import Progress, SpinnerColumn, TextColumn, BarColumn, TaskProgressColumn
         packages = []
 
         if os.path.exists(os.path.join(directory, "pom.xml")):
@@ -31,8 +34,52 @@ class JavaParser(BaseParser):
         else:
             packages = self._parse_java_imports(directory)
 
-        root = self._resolve_transitive(packages)
+        # parallel pre-fetch of all POMs
+        with Progress(
+            SpinnerColumn(),
+            TextColumn("[bold blue]Fetching Maven metadata..."),
+            BarColumn(),
+            TaskProgressColumn(),
+            TextColumn("[cyan]{task.fields[package]}"),
+        ) as progress:
+            task = progress.add_task(
+                "Fetching",
+                total=len(packages),
+                package=""
+            )
+            with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+                future_to_pkg = {
+                    executor.submit(self._fetch_pom, p.name, p.version): p
+                    for p in packages
+                }
+                for future in as_completed(future_to_pkg):
+                    pkg = future_to_pkg[future]
+                    progress.update(task, package=pkg.name)
+                    progress.advance(task)
+
+        with Progress(
+            SpinnerColumn(),
+            TextColumn("[bold blue]Resolving transitive dependencies..."),
+            BarColumn(),
+            TaskProgressColumn(),
+            TextColumn("[cyan]{task.fields[package]}"),
+        ) as progress:
+            task = progress.add_task(
+                "Resolving",
+                total=len(packages),
+                package=""
+            )
+            self._progress = progress
+            self._task = task
+            root = self._resolve_transitive(packages)
+
         all_packages = self._flatten(root)
+
+        direct_names = {p.name.lower() for p in packages}
+        for p in all_packages:
+            if p.name.lower() in direct_names:
+                p.is_direct = True
+
         return all_packages, root
 
     def _parse_pom(self, directory: str) -> list:
@@ -53,6 +100,7 @@ class JavaParser(BaseParser):
             version = dep.findtext("m:version", namespaces=ns) or ""
             scope = dep.findtext("m:scope", namespaces=ns) or "compile"
 
+            # skip test and provided scope
             if scope in ("test", "provided"):
                 continue
 
@@ -63,7 +111,7 @@ class JavaParser(BaseParser):
                 version
             )
 
-            if not version:
+            if not version or version.startswith("${"):
                 version = self._get_latest_maven_version(group, artifact)
 
             name = f"{group}:{artifact}"
@@ -122,7 +170,7 @@ class JavaParser(BaseParser):
     def _get_latest_maven_version(self, group: str, artifact: str) -> str:
         try:
             url = MAVEN_API.format(group=group, artifact=artifact)
-            r = requests.get(url, timeout=5)
+            r = requests.get(url, timeout=3)
             docs = r.json().get("response", {}).get("docs", [])
             if docs:
                 return docs[0].get("latestVersion", "unknown")
@@ -130,47 +178,115 @@ class JavaParser(BaseParser):
             pass
         return "unknown"
 
+    def _fetch_pom(self, name: str, version: str) -> list:
+        """Fetch and parse a Maven POM file, returning list of dependencies."""
+        try:
+            parts = name.split(":")
+            if len(parts) != 2:
+                return []
+            group, artifact = parts
+            group_path = group.replace(".", "/")
+            pom_url = MAVEN_POM.format(
+                group_path=group_path,
+                artifact=artifact,
+                version=version
+            )
+            r = requests.get(pom_url, timeout=3)
+            if r.status_code == 200:
+                tree = etree.fromstring(r.content)
+                ns = {"m": "http://maven.apache.org/POM/4.0.0"}
+                deps = []
+                for dep in tree.findall(".//m:dependency", ns):
+                    g = dep.findtext("m:groupId", namespaces=ns) or ""
+                    a = dep.findtext("m:artifactId", namespaces=ns) or ""
+                    v = dep.findtext("m:version", namespaces=ns) or ""
+                    scope = dep.findtext("m:scope", namespaces=ns) or "compile"
+                    if scope not in ("test", "provided") and g and a:
+                        # resolve placeholder or missing versions
+                        if not v or v.startswith("${") or v == "unknown":
+                            v = self._get_latest_maven_version(g, a)
+                        # skip internal project references
+                        if g.startswith("${") or a.startswith("${"):
+                            continue
+                        deps.append((f"{g}:{a}", v))
+                return deps
+                
+
+        except Exception:
+            pass
+        return []
+
+
+
     def _resolve_transitive(self, packages: list) -> DependencyNode:
         visited = {}
+        version_registry = {}
+        self.conflicts = []
+        self.cycles = []
+        current_path = []
 
         def build_node(name: str, version: str, depth: int) -> DependencyNode:
             key = f"{name}:{version}"
+
+            # cycle detection
+            if name in current_path:
+                cycle_msg = f"Cycle detected: {' -> '.join(current_path)} -> {name}"
+                if cycle_msg not in self.cycles:
+                    self.cycles.append(cycle_msg)
+                if key in visited:
+                    return visited[key]
+
             if key in visited:
                 return visited[key]
+
+            # version conflict detection
+            if name not in version_registry:
+                version_registry[name] = set()
+            version_registry[name].add(version)
+
+            if len(version_registry[name]) > 1:
+                conflict_msg = (
+                    f"Version conflict: {name} required as "
+                    f"{', '.join(version_registry[name])}"
+                )
+                if conflict_msg not in self.conflicts:
+                    self.conflicts.append(conflict_msg)
 
             pkg = next((p for p in packages if p.name == name), None)
             if not pkg:
                 pkg = Package(name=name, version=version, ecosystem="maven")
 
+            pkg.is_direct = (depth == 1)
             node = DependencyNode(package=pkg, depth=depth)
             visited[key] = node
 
-            if depth < 3:  # limit depth
-                try:
-                    parts = name.split(":")
-                    if len(parts) == 2:
-                        group, artifact = parts
-                        group_path = group.replace(".", "/")
-                        pom_url = MAVEN_POM.format(
-                            group_path=group_path,
-                            artifact=artifact,
-                            version=version
-                        )
-                        r = requests.get(pom_url, timeout=5)
-                        if r.status_code == 200:
-                            tree = etree.fromstring(r.content)
-                            ns = {"m": "http://maven.apache.org/POM/4.0.0"}
-                            for dep in tree.findall(".//m:dependency", ns):
-                                g = dep.findtext("m:groupId", namespaces=ns) or ""
-                                a = dep.findtext("m:artifactId", namespaces=ns) or ""
-                                v = dep.findtext("m:version", namespaces=ns) or "unknown"
-                                scope = dep.findtext("m:scope", namespaces=ns) or "compile"
-                                if scope not in ("test", "provided") and g and a:
-                                    child = build_node(f"{g}:{a}", v, depth + 1)
-                                    node.dependencies.append(child)
-                except Exception:
-                    pass
+            # update progress for direct dependencies only
+            if hasattr(self, '_progress') and depth == 1:
+                self._progress.update(self._task, package=name)
+                self._progress.advance(self._task)
 
+            current_path.append(name)
+
+            if depth < 3:
+                sub_deps = self._fetch_pom(name, version)
+
+                # parallel pre-fetch next level
+                if sub_deps and depth < 2:
+                    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+                        futures = {
+                            executor.submit(self._fetch_pom, dn, dv): (dn, dv)
+                            for dn, dv in sub_deps
+                        }
+                        for future in as_completed(futures):
+                            pass  # pre-warm only
+
+                for dep_name, dep_version in sub_deps:
+                    if dep_name.startswith("${") or dep_version.startswith("${"):
+                        continue
+                    child = build_node(dep_name, dep_version, depth + 1)
+                    node.dependencies.append(child)
+
+            current_path.pop()
             return node
 
         root_pkg = Package(name="root", version="0.0.0", ecosystem="maven")
