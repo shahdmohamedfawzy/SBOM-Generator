@@ -157,19 +157,28 @@ class JavaParser(BaseParser):
                                 if m:
                                     parts = m.group(1).split(".")
                                     if len(parts) >= 2:
-                                        found.add(f"{parts[0]}.{parts[1]}")
+                                        if parts[1][0].islower():
+                                            found.add(f"{parts[0]}.{parts[1]}")
+                                        else:
+                                            # only use first part
+                                            found.add(parts[0])
                     except Exception:
                         pass
+
         packages = []
         stdlib_prefixes = {"java", "javax", "sun", "com.sun", "jdk"}
+        seen_names = set()
+
         for pkg in found:
             if not any(pkg.startswith(p) for p in stdlib_prefixes):
-                packages.append(Package(
-                    name=pkg,
-                    version="unknown",
-                    ecosystem="maven",
-                    is_direct=True
-                ))
+                if pkg not in seen_names:
+                    seen_names.add(pkg)
+                    packages.append(Package(
+                        name=pkg,
+                        version="unknown",
+                        ecosystem="maven",
+                        is_direct=True
+                    ))
         return packages
 
     def _get_latest_maven_version(self, group: str, artifact: str) -> str:
