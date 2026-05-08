@@ -75,6 +75,7 @@ class JavaParser(BaseParser):
 
         all_packages = self._flatten(root)
 
+        # fix is_direct — ensure packages from manifest are always marked direct
         direct_names = {p.name.lower() for p in packages}
         for p in all_packages:
             if p.name.lower() in direct_names:
@@ -111,8 +112,12 @@ class JavaParser(BaseParser):
                 version
             )
 
+            # resolve missing or unresolved placeholder versions
             if not version or version.startswith("${"):
                 version = self._get_latest_maven_version(group, artifact)
+
+            # resolve version ranges
+            version = self._resolve_version_range(version)
 
             name = f"{group}:{artifact}"
             packages.append(Package(
@@ -178,6 +183,37 @@ class JavaParser(BaseParser):
             pass
         return "unknown"
 
+    def _resolve_version_range(self, version: str) -> str:
+        """
+        Resolve Maven version range to a concrete version.
+        Examples:
+          [2.17.1, 3)   -> 2.17.1
+          (1.0, 2.0]    -> 1.0
+          [1.5]         -> 1.5
+          1.2.3         -> 1.2.3 (unchanged)
+        """
+        if not version:
+            return "unknown"
+
+        # check if it's a version range
+        if version.startswith("[") or version.startswith("("):
+            # extract content inside brackets
+            content = version.strip("[]()").strip()
+            # split by comma
+            parts = content.split(",")
+            # take the first part (lower bound)
+            lower = parts[0].strip()
+            if lower:
+                return lower
+            # if lower bound is empty like (,2.0], take upper bound
+            if len(parts) > 1:
+                upper = parts[1].strip().strip("[]()").strip()
+                if upper:
+                    return upper
+            return "unknown"
+
+        return version
+
     def _fetch_pom(self, name: str, version: str) -> list:
         """Fetch and parse a Maven POM file, returning list of dependencies."""
         try:
@@ -208,15 +244,14 @@ class JavaParser(BaseParser):
                         # skip internal project references
                         if g.startswith("${") or a.startswith("${"):
                             continue
+                        # resolve maven version ranges like [2.17.1,3) or (1.0,2.0]
+                        v = self._resolve_version_range(v)
                         deps.append((f"{g}:{a}", v))
                 return deps
-                
 
         except Exception:
             pass
         return []
-
-
 
     def _resolve_transitive(self, packages: list) -> DependencyNode:
         visited = {}
@@ -281,8 +316,11 @@ class JavaParser(BaseParser):
                             pass  # pre-warm only
 
                 for dep_name, dep_version in sub_deps:
+                    # skip unresolvable internal references
                     if dep_name.startswith("${") or dep_version.startswith("${"):
                         continue
+                    # resolve version ranges
+                    dep_version = self._resolve_version_range(dep_version)
                     child = build_node(dep_name, dep_version, depth + 1)
                     node.dependencies.append(child)
 
