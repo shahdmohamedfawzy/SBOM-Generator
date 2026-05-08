@@ -131,7 +131,10 @@ def _generate_pdf(G: nx.DiGraph, output_path: str, vulnerabilities: dict = None)
         Patch(facecolor="#1976d2", label="No vulnerability"),
     ]
     plt.legend(handles=legend_elements, loc="upper left", fontsize=9)
-    plt.tight_layout()
+    try:
+        plt.tight_layout()
+    except Exception:
+        pass
     plt.savefig(output_path, format="pdf", bbox_inches="tight")
     plt.close()
     print(f"Dependency graph (PDF) saved to {output_path}")
@@ -256,31 +259,41 @@ def _generate_html(G: nx.DiGraph, output_path: str, vulnerabilities: dict = None
         var container = document.getElementById('graph');
         var data = {{ nodes: nodes, edges: edges }};
         var options = {{
-            layout: {{
-                hierarchical: {{
-                    direction: 'UD',
-                    sortMethod: 'directed',
-                    levelSeparation: 120,
-                    nodeSpacing: 150
-                }}
-            }},
-            physics: {{ enabled: false }},
-            edges: {{
-                arrows: {{ to: {{ enabled: true }} }},
-                color: {{ color: '#aaaaaa' }},
-                smooth: {{ type: 'cubicBezier' }}
-            }},
-            nodes: {{
-                borderWidth: 1,
-                borderWidthSelected: 3,
-                chosen: true
-            }},
-            interaction: {{
-                hover: true,
-                zoomView: true,
-                dragView: true
-            }}
-        }};
+                    layout: {{
+                        improvedLayout: true
+                    }},
+                    physics: {{
+                        enabled: true,
+                        stabilization: {{
+                            iterations: 200
+                        }},
+                        barnesHut: {{
+                            gravitationalConstant: -8000,
+                            springConstant: 0.04,
+                            springLength: 150
+                        }}
+                    }},
+                    edges: {{
+                        arrows: {{ to: {{ enabled: true, scaleFactor: 0.5 }} }},
+                        color: {{ color: '#aaaaaa' }},
+                        smooth: {{ type: 'continuous' }},
+                        width: 0.5
+                    }},
+                    nodes: {{
+                        borderWidth: 1,
+                        borderWidthSelected: 3,
+                        chosen: true,
+                        font: {{ size: 10, color: 'white' }},
+                        size: 15
+                    }},
+                    interaction: {{
+                        hover: true,
+                        zoomView: true,
+                        dragView: true,
+                        navigationButtons: true,
+                        keyboard: true
+                    }}
+                }};
         new vis.Network(container, data, options);
     </script>
 </body>

@@ -1,0 +1,5199 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:4625c319-e0aa-49bb-a65e-6f3ac230ad3b",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-05-08T23:31:36.848778+00:00",
+    "tools": [
+      {
+        "vendor": "SBOM Generator",
+        "name": "sbom-generator",
+        "version": "1.0.0"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "flask",
+      "version": "2.3.2",
+      "purl": "pkg:pypi/flask@2.3.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8c2f9abd47a9e8df7f0c3f091ce9497d011dc3b31effcf4c85a6e2b50f4114ef"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/flask/2.3.2/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "python-dotenv",
+      "version": "1.0.0",
+      "purl": "pkg:pypi/python-dotenv@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a8df96034aae6d2d50a4ebe8216326c61c3eb64836776504fcca410e5937a3ba"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/python-dotenv/1.0.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "click",
+      "version": "8.1.6",
+      "purl": "pkg:pypi/click@8.1.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "48ee849951919527a045bfe3bf7baa8a959c423134e1a5b98c05c20ba75a1cbd"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/click/8.1.6/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "gunicorn",
+      "version": "20.1.0",
+      "purl": "pkg:pypi/gunicorn@20.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e0a968b5ba15f8a328fdfd7ab1fcb5af4470c28aaf7e55df02a99bc13138e6e8"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/gunicorn/20.1.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sqlalchemy",
+      "version": "2.0.15",
+      "purl": "pkg:pypi/sqlalchemy@2.0.15",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2e940a8659ef870ae10e0d9e2a6d5aaddf0ff6e91f7d0d7732afc9e8c4be9bbc"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/sqlalchemy/2.0.15/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "alembic",
+      "version": "1.11.1",
+      "purl": "pkg:pypi/alembic@1.11.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6a810a6b012c88b33458fceb869aef09ac75d6ace5291915ba7fae44de372c01"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/alembic/1.11.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "psycopg2-binary",
+      "version": "2.9.6",
+      "purl": "pkg:pypi/psycopg2-binary@2.9.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-2.0-only"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1f64dcfb8f6e0c014c7f55e51c9759f024f70ea572fbdef123f85318c297947c"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/psycopg2-binary/2.9.6/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "requests",
+      "version": "2.28.2",
+      "purl": "pkg:pypi/requests@2.28.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "98b1b2782e3c6c4904938b84c0eb932721069dfdb9134313beff7c83c2df24bf"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/requests/2.28.2/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "httpx",
+      "version": "0.24.1",
+      "purl": "pkg:pypi/httpx@0.24.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5853a43053df830c20f8110c5e69fe44d035d850b2dfe795e196f00fdb774bdd"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/httpx/0.24.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "certifi",
+      "version": "2026.4.22",
+      "purl": "pkg:pypi/certifi@2026.4.22",
+      "licenses": [
+        {
+          "license": {
+            "name": "MPL-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8d455352a37b71bf76a79caa83a3d6c25afee4a385d632127b6afb3963f1c580"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/certifi/2026.4.22/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "httpcore",
+      "version": "0.15.0",
+      "purl": "pkg:pypi/httpcore@0.15.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "18b68ab86a3ccf3e7dc0f43598eaddcf472b602aba29f9aa6ab85fe2ada3980b"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/httpcore/0.15.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "idna",
+      "version": "3.13",
+      "purl": "pkg:pypi/idna@3.13",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "585ea8fe5d69b9181ec1afba340451fba6ba764af97026f92a91d4eef164a242"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/idna/3.13/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ruff",
+      "version": "0.6.2",
+      "purl": "pkg:pypi/ruff@0.6.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "239ee6beb9e91feb8e0ec384204a763f36cb53fb895a1a364618c6abb076b3be"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/ruff/0.6.2/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mypy",
+      "version": "1.11.2",
+      "purl": "pkg:pypi/mypy@1.11.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7f9993ad3e0ffdc95c2a14b66dee63729f021968bff8ad911867579c65d13a79"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/mypy/1.11.2/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pytest",
+      "version": "8.3.2",
+      "purl": "pkg:pypi/pytest@8.3.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c132345d12ce551242c87269de812483f5bcc87cdbb4722e48487ba194f9fdce"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pytest/8.3.2/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sniffio",
+      "version": "1.3.1",
+      "purl": "pkg:pypi/sniffio@1.3.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f4324edc670a0f49750a81b895f35c3adb843cca46f0530f79fc1babb23789dc"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/sniffio/1.3.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "brotli",
+      "version": "1.2.0",
+      "purl": "pkg:pypi/brotli@1.2.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e310f77e41941c13340a95976fe66a8a95b01e783d430eeaf7a2f87e0a57dd0a"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/brotli/1.2.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "brotlicffi",
+      "version": "1.2.0.1",
+      "purl": "pkg:pypi/brotlicffi@1.2.0.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c20d5c596278307ad06414a6d95a892377ea274a5c6b790c2548c009385d621c"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/brotlicffi/1.2.0.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cffi",
+      "version": "1.0.0",
+      "purl": "pkg:pypi/cffi@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2adba5f550163c6af07c8de8b7a03425bb7f08b1b75211d1b21807fa01c80d0e"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/cffi/1.0.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cffi",
+      "version": "1.17.0",
+      "purl": "pkg:pypi/cffi@1.17.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f3157624b7558b914cb039fd1af735e5e8049a87c817cc215109ad1c8779df76"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/cffi/1.17.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pygments",
+      "version": "2.20.0",
+      "purl": "pkg:pypi/pygments@2.20.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6757cd03768053ff99f3039c1a36d6c0aa0b263438fcab17520b30a303a82b5f"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pygments/2.20.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "colorama",
+      "version": "0.4.6",
+      "purl": "pkg:pypi/colorama@0.4.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/colorama/0.4.6/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rich",
+      "version": "10",
+      "purl": "pkg:pypi/rich@10",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4674bd3056a72bb282ad581e3f8092dc110cdcc456b5ba76e34965cb85a69724"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/rich/10/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "h2",
+      "version": "3",
+      "purl": "pkg:pypi/h2@3",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "67a48d035ffbc4535ddd5cad154ab9cb8511e4f7d1f1d87272616b9d2feb6e22"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/h2/3/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "socksio",
+      "version": "1.0.0",
+      "purl": "pkg:pypi/socksio@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f88beb3da5b5c38b9890469de67d0cb0f9d494b78b106ca1845f96c10b91c4ac"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/socksio/1.0.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cryptography",
+      "version": "40.0.2",
+      "purl": "pkg:pypi/cryptography@40.0.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c33c0d32b8594fa647d2e01dbccc303478e16fdd7cf98652d5b3ed11aa5e5c99"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/cryptography/40.0.2/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "black",
+      "version": "26.3.1",
+      "purl": "pkg:pypi/black@26.3.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2c50f5063a9641c7eed7795014ba37b0f5fa227f3d408b968936e24bc0566b07"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/black/26.3.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mypy-extensions",
+      "version": "0.4.3",
+      "purl": "pkg:pypi/mypy-extensions@0.4.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2d82818f5bb3e369420cb3c4060a7970edba416647068eb4c5343488a6c604a8"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/mypy-extensions/0.4.3/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "packaging",
+      "version": "22.0",
+      "purl": "pkg:pypi/packaging@22.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2198ec20bd4c017b8f9717e00f0c8714076fc2fd93816750ab48e2c41de2cfd3"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/packaging/22.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pathspec",
+      "version": "1.0.0",
+      "purl": "pkg:pypi/pathspec@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9ada63a23541746b0cf7d5672a39ea77eac31dd23a80470be90df83537512131"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pathspec/1.0.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "platformdirs",
+      "version": "2",
+      "purl": "pkg:pypi/platformdirs@2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9fc2bc9a5f04bfd5b12c1edb64394f6108c17b2a5be0a461f9a8b08c8a7d8991"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/platformdirs/2/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pytokens",
+      "version": "0.4.0",
+      "purl": "pkg:pypi/pytokens@0.4.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6b0b03e6ea7c9f9d47c5c61164b69ad30f4f0d70a5d9fe7eac4d19f24f77af2d"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pytokens/0.4.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tomli",
+      "version": "1.1.0",
+      "purl": "pkg:pypi/tomli@1.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "33d7984738f8bb699c9b0a816eb646a8178a69eaa792d258486776a5d21b8ca5"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/tomli/1.1.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typing-extensions",
+      "version": "4.0.1",
+      "purl": "pkg:pypi/typing-extensions@4.0.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4ca091dea149f945ec56afb48dae714f21e8692ef22a395223bcd328961b6a0e"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/typing-extensions/4.0.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "colorama",
+      "version": "0.4.3",
+      "purl": "pkg:pypi/colorama@0.4.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e96da0d330793e2cb9485e9ddfd918d456036c7149416295932478192f4436a1"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/colorama/0.4.3/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "aiohttp",
+      "version": "3.10",
+      "purl": "pkg:pypi/aiohttp@3.10",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e8dd7da2609303e3574c95b0ec9f1fd49647ef29b94701a2862cceae76382e1d"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/aiohttp/3.10/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ipython",
+      "version": "7.8.0",
+      "purl": "pkg:pypi/ipython@7.8.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dd76831f065f17bddd7eaa5c781f5ea32de5ef217592cf019e34043b56895aa1"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/ipython/7.8.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tokenize-rt",
+      "version": "3.2.0",
+      "purl": "pkg:pypi/tokenize-rt@3.2.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2f44eee8f620102f8a03c50142795121faf86e020d208896ea7a7047bbe933cf"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/tokenize-rt/3.2.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "uvloop",
+      "version": "0.15.2",
+      "purl": "pkg:pypi/uvloop@0.15.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2bb0624a8a70834e54dde8feed62ed63b50bad7a1265c40d6403a2ac447bce01"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/uvloop/0.15.2/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "winloop",
+      "version": "0.5.0",
+      "purl": "pkg:pypi/winloop@0.5.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4b3b6737172e144e87ecbf123474e54ddf750084d42f04e476bcd746fd138ff5"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/winloop/0.5.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ruff",
+      "version": "0.15.12",
+      "purl": "pkg:pypi/ruff@0.15.12",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ecea26adb26b4232c0c2ca19ccbc0083a68344180bba2a600605538ce51a40a6"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/ruff/0.15.12/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mypy",
+      "version": "2.0.0",
+      "purl": "pkg:pypi/mypy@2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1a9e3900ac5c40f1fe813506c7739da6e6f0eab2729067ebd94bfb0bbba53532"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/mypy/2.0.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typing_extensions",
+      "version": "4.6.0",
+      "purl": "pkg:pypi/typing_extensions@4.6.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ff6b238610c747e44c268aa4bb23c8c735d665a63726df3f9431ce707f2aa768"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/typing_extensions/4.6.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typing_extensions",
+      "version": "4.14.0",
+      "purl": "pkg:pypi/typing_extensions@4.14.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8676b788e32f02ab42d9e7c61324048ae4c6d844a399eebace3d4979d75ceef4"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/typing_extensions/4.14.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mypy_extensions",
+      "version": "1.0.0",
+      "purl": "pkg:pypi/mypy_extensions@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "75dbf8955dc00442a438fc4d0666508a9a97b6bd41aa2f0ffe9d2f2725af0782"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/mypy_extensions/1.0.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "librt",
+      "version": "0.10.0",
+      "purl": "pkg:pypi/librt@0.10.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1aba1e8aa4e3307a7be68a74149545fde7451964dc0235a8bec5704a17bdda42"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/librt/0.10.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ast-serialize",
+      "version": "0.3.0",
+      "purl": "pkg:pypi/ast-serialize@0.3.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1bc3ca09a63a021376527c4e938deedd11d11d675ce850e6f9c7487f5889992b"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/ast-serialize/0.3.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "psutil",
+      "version": "4.0",
+      "purl": "pkg:pypi/psutil@4.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1a7c672f9ee79c84ff16b8de6f6040080f0e25002ac47f115f4a54aa88e5cfcd"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/psutil/4.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "setuptools",
+      "version": "50",
+      "purl": "pkg:pypi/setuptools@50",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "def90e944d33e5c9a9f1ba69bf627b6e06d97463b2bae6b1ec7fc71d3fb29f55"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/setuptools/50/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lxml",
+      "version": "6.1.0",
+      "purl": "pkg:pypi/lxml@6.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bfd57d8008c4965709a919c3e9a98f76c2c7cb319086b3d26858250620023b13"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/lxml/6.1.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pip",
+      "version": "26.1.1",
+      "purl": "pkg:pypi/pip@26.1.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d36762751d156a4ee895de8af39aa0abeeeb577f93a2eca6ab62467bbf0f8a78"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pip/26.1.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "orjson",
+      "version": "3.11.9",
+      "purl": "pkg:pypi/orjson@3.11.9",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4fef17e1f8722c11587a6ef18e35902450221da0028e65dbaaa543619e68e48f"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/orjson/3.11.9/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "check-manifest",
+      "version": "0.51",
+      "purl": "pkg:pypi/check-manifest@0.51",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9801c7637675755a563f33e3c48ee59a59b37a7677297c05c910c16c5b9b6d67"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/check-manifest/0.51/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "build",
+      "version": "0.1",
+      "purl": "pkg:pypi/build@0.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "08b2b58098ff617d1154056c79f8a70beed18f7cfa710bca23a072196910d5b4"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/build/0.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "setuptools",
+      "version": "82.0.1",
+      "purl": "pkg:pypi/setuptools@82.0.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7d872682c5d01cfde07da7bccc7b65469d3dca203318515ada1de5eda35efbf9"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/setuptools/82.0.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tomli",
+      "version": "2.4.1",
+      "purl": "pkg:pypi/tomli@2.4.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7c7e1a961a0b2f2472c1ac5b69affa0ae1132c39adcb67aba98568702b9cc23f"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/tomli/2.4.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mock",
+      "version": "3.0.0",
+      "purl": "pkg:pypi/mock@3.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d7b59735b8f9e20735cbfc49e8201df76e9c93ad25bfa2c1bbd08155d4e9c54a"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/mock/3.0.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pytest",
+      "version": "9.0.3",
+      "purl": "pkg:pypi/pytest@9.0.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b86ada508af81d19edeb213c681b1d48246c1a91d304c6c81a427674c17eb91c"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pytest/9.0.3/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "wheel",
+      "version": "0.47.0",
+      "purl": "pkg:pypi/wheel@0.47.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cc72bd1009ba0cf63922e28f94d9d83b920aa2bb28f798a31d0691b02fa3c9b3"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/wheel/0.47.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pytest-benchmark",
+      "version": "5.2.3",
+      "purl": "pkg:pypi/pytest-benchmark@5.2.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "deb7317998a23c650fd4ff76e1230066a76cb45dcece0aca5607143c619e7779"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pytest-benchmark/5.2.3/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pytest",
+      "version": "8.1",
+      "purl": "pkg:pypi/pytest@8.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f8fa04ab8f98d185113ae60ea6d79c22f8143b14bc1caeced44a0ab844928323"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pytest/8.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "py-cpuinfo",
+      "version": "9.0.0",
+      "purl": "pkg:pypi/py-cpuinfo@9.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3cdbbf3fac90dc6f118bfd64384f309edeadd902d7c8fb17f02ffa1fc3f49690"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/py-cpuinfo/9.0.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "aspectlib",
+      "version": "2.0.0",
+      "purl": "pkg:pypi/aspectlib@2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a4b461b9da0b531aebcb93efcde3de808a72c60226dd8d902c467d13faf7ce92"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/aspectlib/2.0.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pygal",
+      "version": "3.1.0",
+      "purl": "pkg:pypi/pygal@3.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-2.0-only"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fbdee7351a7423e7907fb8a9c3b77305f6b5678cb2e6fd0db36a8825e42955ec"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pygal/3.1.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pygaljs",
+      "version": "1.0.2",
+      "purl": "pkg:pypi/pygaljs@1.0.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-2.0-only"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0b71ee32495dcba5fbb4a0476ddbba07658ad65f5675e4ad409baf154dec5111"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pygaljs/1.0.2/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "elasticsearch",
+      "version": "9.4.0",
+      "purl": "pkg:pypi/elasticsearch@9.4.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "95e38e130b1d01438b19343dfa0458e1857a7df8e2e30cbf23a72182b03f05ff"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/elasticsearch/9.4.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pytest-cov",
+      "version": "7.1.0",
+      "purl": "pkg:pypi/pytest-cov@7.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "30674f2b5f6351aa09702a9c8c364f6a01c27aae0c1366ae8016160d1efc56b2"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pytest-cov/7.1.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "coverage",
+      "version": "7.10.6",
+      "purl": "pkg:pypi/coverage@7.10.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f644a3ae5933a552a29dbb9aa2f90c677a875f80ebea028e5a52a4f429044b90"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/coverage/7.10.6/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pluggy",
+      "version": "1.2",
+      "purl": "pkg:pypi/pluggy@1.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d12f0c4b579b15f5e054301bb226ee85eeeba08ffec228092f8defbaa3a4c4b3"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pluggy/1.2/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pytest",
+      "version": "7",
+      "purl": "pkg:pypi/pytest@7",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dad48ffda394e5ad9aa3b7d7ddf339ed502e5e365b1350e0af65f4a602344b11"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pytest/7/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "process-tests",
+      "version": "3.0.0",
+      "purl": "pkg:pypi/process-tests@3.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e5d57dea7161251e91cadb84bf3ecc85275fb121fd478e579f800777b1d424bd"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/process-tests/3.0.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pytest-xdist",
+      "version": "3.8.0",
+      "purl": "pkg:pypi/pytest-xdist@3.8.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7e578125ec9bc6050861aa93f2d59f1d8d085595d6551c2c90b6f4fad8d3a9f1"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pytest-xdist/3.8.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "virtualenv",
+      "version": "21.3.1",
+      "purl": "pkg:pypi/virtualenv@21.3.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c2305bc1fddeec40699b8370d13f8d431b0701f00ce895061ce493aeded4426b"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/virtualenv/21.3.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pytest-subtests",
+      "version": "0.15.0",
+      "purl": "pkg:pypi/pytest-subtests@0.15.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cb495bde05551b784b8f0b8adfaa27edb4131469a27c339b80fd8d6ba33f887c"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pytest-subtests/0.15.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "attrs",
+      "version": "19.2.0",
+      "purl": "pkg:pypi/attrs@19.2.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f913492e1663d3c36f502e5e9ba6cd13cf19d7fab50aa13239e420fef95e1396"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/attrs/19.2.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pytest",
+      "version": "7.4",
+      "purl": "pkg:pypi/pytest@7.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b4bf8c45bd59934ed84001ad51e11b4ee40d40a1229d2c79f9c592b0a3f6bd8a"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pytest/7.4/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pretend",
+      "version": "1.0.9",
+      "purl": "pkg:pypi/pretend@1.0.9",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c90eb810cde8ebb06dafcb8796f9a95228ce796531bc806e794c2f4649aa1b10"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pretend/1.0.9/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "iso8601",
+      "version": "2.1.0",
+      "purl": "pkg:pypi/iso8601@2.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6b1d3829ee8921c4301998c909f7829fa9ed3cbdac0d3b16af2d743aed1ba8df"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/iso8601/2.1.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pytest-randomly",
+      "version": "4.1.0",
+      "purl": "pkg:pypi/pytest-randomly@4.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "47f1d9746c3bc3efabd53ae1ebfb8bb385cf3d4df4b505b6d58d9c97a3dfe70f"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pytest-randomly/4.1.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tox",
+      "version": "4.53.1",
+      "purl": "pkg:pypi/tox@4.53.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7be9805ed4a34242510c7acc9a7e3a01a35942e08f31f8bd69067c3a37130afc"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/tox/4.53.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cachetools",
+      "version": "7.0.3",
+      "purl": "pkg:pypi/cachetools@7.0.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8c246313b95849964e54a909c03b327a87ab0428b068fac10da7b105ca275ef6"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/cachetools/7.0.3/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "filelock",
+      "version": "3.25",
+      "purl": "pkg:pypi/filelock@3.25",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8f00faf3abf9dc730a1ffe9c354ae5c04e079ab7d3a683b7c32da5dd05f26af3"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/filelock/3.25/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "packaging",
+      "version": "26",
+      "purl": "pkg:pypi/packaging@26",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "00243ae351a257117b6a241061796684b084ed1c516a08c48a3f7e147a9d80b4"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/packaging/26/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "platformdirs",
+      "version": "4.9.4",
+      "purl": "pkg:pypi/platformdirs@4.9.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1ec356301b7dc906d83f371c8f487070e99d3ccf9e501686456394622a01a934"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/platformdirs/4.9.4/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pluggy",
+      "version": "1.6",
+      "purl": "pkg:pypi/pluggy@1.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7dcc130b76258d33b90f61b658791dede3486c3e6bfb003ee5c9bfb396dd22f3"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pluggy/1.6/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pyproject-api",
+      "version": "1.10",
+      "purl": "pkg:pypi/pyproject-api@1.10",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "40c6f2d82eebdc4afee61c773ed208c04c19db4c4a60d97f8d7be3ebc0bbb330"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pyproject-api/1.10/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "python-discovery",
+      "version": "1.2.2",
+      "purl": "pkg:pypi/python-discovery@1.2.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "876e9c57139eb757cb5878cbdd9ae5379e5d96266c99ef731119e04fffe533bb"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/python-discovery/1.2.2/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tomli-w",
+      "version": "1.2",
+      "purl": "pkg:pypi/tomli-w@1.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2dd14fac5a47c27be9cd4c976af5a12d87fb1f0b4512f81d69cce3b35ae25021"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/tomli-w/1.2/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tomli",
+      "version": "2.4",
+      "purl": "pkg:pypi/tomli@2.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "aa89c3f6c277dd275d8e243ad24f3b5e701491a860d5121f2cdd399fbb31fc9c"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/tomli/2.4/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typing-extensions",
+      "version": "4.15",
+      "purl": "pkg:pypi/typing-extensions@4.15",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0cea48d173cc12fa28ecabc3b837ea3cf6f38c6d1136f85cbaaf598984861466"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/typing-extensions/4.15/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "virtualenv",
+      "version": "21.1",
+      "purl": "pkg:pypi/virtualenv@21.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1990a0188c8f16b6b9cf65c9183049007375b26aad415514d377ccacf1e4fb44"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/virtualenv/21.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "argcomplete",
+      "version": "3.6.3",
+      "purl": "pkg:pypi/argcomplete@3.6.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "62e8ed4fd6a45864acc8235409461b72c9a28ee785a2011cc5eb78318786c89c"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/argcomplete/3.6.3/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pyjwt",
+      "version": "2.7.0",
+      "purl": "pkg:pypi/pyjwt@2.7.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bd6ca4a3c4285c1a2d4349e5a035fdf8fb94e04ccd0fcbe6ba289dae9cc3e074"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pyjwt/2.7.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typing-extensions",
+      "version": "4.15.0",
+      "purl": "pkg:pypi/typing-extensions@4.15.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0cea48d173cc12fa28ecabc3b837ea3cf6f38c6d1136f85cbaaf598984861466"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/typing-extensions/4.15.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sphinx-rtd-theme",
+      "version": "3.1.0",
+      "purl": "pkg:pypi/sphinx-rtd-theme@3.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b44276f2c276e909239a4f6c955aa667aaafeb78597923b1c60babc76db78e4c"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/sphinx-rtd-theme/3.1.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sphinx",
+      "version": "6",
+      "purl": "pkg:pypi/sphinx@6",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "58c140ecd9aa0abbc8ff6da48a266648eac9e5bfc8e49576efd2979bf46f5961"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/sphinx/6/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "docutils",
+      "version": "0.18",
+      "purl": "pkg:pypi/docutils@0.18",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c1d5dab2b11d16397406a282e53953fe495a46d69ae329f55aa98a5c4e3c5fbb"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/docutils/0.18/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sphinxcontrib-jquery",
+      "version": "4",
+      "purl": "pkg:pypi/sphinxcontrib-jquery@4",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3fb0bf3c8906d873a817fe5a6b15b4d3453356c5a86939e0c64c38c0ef08b7a9"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/sphinxcontrib-jquery/4/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "transifex-client",
+      "version": "0.14.4",
+      "purl": "pkg:pypi/transifex-client@0.14.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-2.0-only"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "11dc95cefe90ebf0cef3749c8c7d85b9d389c05bd0e3389bf117685df562bd5c"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/transifex-client/0.14.4/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "bump2version",
+      "version": "1.0.1",
+      "purl": "pkg:pypi/bump2version@1.0.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "762cb2bfad61f4ec8e2bdf452c7c267416f8c70dd9ecb1653fd0bbb01fa936e6"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/bump2version/1.0.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "twine",
+      "version": "6.2.0",
+      "purl": "pkg:pypi/twine@6.2.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e5ed0d2fd70c9959770dce51c8f39c8945c574e18173a7b81802dab51b4b75cf"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/twine/6.2.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "zope.interface",
+      "version": "8.4",
+      "purl": "pkg:pypi/zope.interface@8.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9dbee7925a23aa6349738892c911019d4095a96cff487b743482073ecbc174a8"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/zope.interface/8.4/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Sphinx",
+      "version": "9.1.0",
+      "purl": "pkg:pypi/sphinx@9.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7741722357dd75f8190766926071fed3bdc211c74dd2d7d4df5404da95930ddb"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/Sphinx/9.1.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "repoze.sphinx.autointerface",
+      "version": "1.1.0",
+      "purl": "pkg:pypi/repoze.sphinx.autointerface@1.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3d17ba776019efc9b36415fb3fbb0820f23c3c2e816238c420f1d803f6ad3137"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/repoze.sphinx.autointerface/1.1.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "furo",
+      "version": "2025.12.19",
+      "purl": "pkg:pypi/furo@2025.12.19",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "188d1f942037d8b37cd3985b955839fea62baa1730087dc29d157677c857e2a7"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/furo/2025.12.19/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "coverage",
+      "version": "7.13.5",
+      "purl": "pkg:pypi/coverage@7.13.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c81f6515c4c40141f83f502b07bbfa5c240ba25bbe73da7b33f1e5b6120ff179"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/coverage/7.13.5/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "zope.event",
+      "version": "6.2",
+      "purl": "pkg:pypi/zope.event@6.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b97d5d6327067ee6b9dfcbdf606ade9ade70991e19c162e808ea39e5fcf0f8d3"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/zope.event/6.2/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "zope.testing",
+      "version": "6.1",
+      "purl": "pkg:pypi/zope.testing@6.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "ZPL-2.1"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "69d2efef597a3e817de4ce9163270a27e6ed9f82f440dbbffdd5743450e78f60"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/zope.testing/6.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pre-commit",
+      "version": "4.6.0",
+      "purl": "pkg:pypi/pre-commit@4.6.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "718d2208cef53fdc38206e40524a6d4d9576d103eb16f0fec11c875e7716e9d9"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pre-commit/4.6.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cfgv",
+      "version": "2.0.0",
+      "purl": "pkg:pypi/cfgv@2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "32edbe09de6f4521224b87822103a8c16a614d31a894735f7a5b3bcf0eb3c37e"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/cfgv/2.0.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "identify",
+      "version": "1.0.0",
+      "purl": "pkg:pypi/identify@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4fe3572e378ae32ac5f958b99ad29a920ec4eee79edffaa348a755d4ac3d0270"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/identify/1.0.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nodeenv",
+      "version": "0.11.1",
+      "purl": "pkg:pypi/nodeenv@0.11.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2933390f9bbec22ed4c7863649d2c4b90c954620a5aa02879a07b820d8e4752d"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/nodeenv/0.11.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pyyaml",
+      "version": "5.3.1",
+      "purl": "pkg:pypi/pyyaml@5.3.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b8eac752c5e14d3eca0e6dd9199cd627518cb5ec06add0de9d32baeee6fe645d"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pyyaml/5.3.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "virtualenv",
+      "version": "20.10.0",
+      "purl": "pkg:pypi/virtualenv@20.10.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "576d05b46eace16a9c348085f7d0dc8ef28713a2cabaa1cf0aea41e8f12c9218"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/virtualenv/20.10.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "bcrypt",
+      "version": "4.0.1",
+      "purl": "pkg:pypi/bcrypt@4.0.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "LicenseRef-LicenseRef-Apache-License,-Version-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "27d375903ac8261cfe4047f6709d16f7d18d39b1ec92aaf72af989552a650ebd"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/bcrypt/4.0.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "celery",
+      "version": "5.2.7",
+      "purl": "pkg:pypi/celery@5.2.7",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fafbd82934d30f8a004f81e8f7a062e31413a23d444be8ee3326553915958c6d"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/celery/5.2.7/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "python-consul2",
+      "version": "0.1.5",
+      "purl": "pkg:pypi/python-consul2@0.1.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "29c859de73e17f36ab99be831fdc1d924f16e8772233277a28ef92b7b99995cd"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/python-consul2/0.1.5/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "aiohttp",
+      "version": "3.13.5",
+      "purl": "pkg:pypi/aiohttp@3.13.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9d98cc980ecc96be6eb4c1994ce35d28d8b1f5e5208a23b421187d1209dbb7d1"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/aiohttp/3.13.5/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tornado",
+      "version": "6.5.5",
+      "purl": "pkg:pypi/tornado@6.5.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "192b8f3ea91bd7f1f50c06955416ed76c6b72f96779b962f07f911b91e8d30e9"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/tornado/6.5.5/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "twisted",
+      "version": "25.5.0",
+      "purl": "pkg:pypi/twisted@25.5.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1deb272358cb6be1e3e8fc6f9c8b36f78eb0fa7c2233d2dbe11ec6fee04ea316"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/twisted/25.5.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "treq",
+      "version": "25.5.0",
+      "purl": "pkg:pypi/treq@25.5.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "25dde3a55ae85ec2f2c56332c99aef255ab14f997d0d00552ebff13538a9804a"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/treq/25.5.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pycouchdb",
+      "version": "1.16.0",
+      "purl": "pkg:pypi/pycouchdb@1.16.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "309d71c3ce3f98bbee5731db00f514753438b81e6e7adefbb8c134312200a4f9"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pycouchdb/1.16.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "chardet",
+      "version": "5.2.0",
+      "purl": "pkg:pypi/chardet@5.2.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-2.0-only"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1b3b6ff479a8c414bc3fa2c0852995695c4a026dcd6d0633b2dd092ca39c1cf7"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/chardet/5.2.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pylibmc",
+      "version": "1.6.3",
+      "purl": "pkg:pypi/pylibmc@1.6.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eefa46115537abad65fbe2e032acd1b3463d9bf9e335af4b0916df4e4d3206e0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pylibmc/1.6.3/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "msgpack",
+      "version": "1.1.2",
+      "purl": "pkg:pypi/msgpack@1.1.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3b60763c1373dd60f398488069bcdc703cd08a711477b5d480eecc9f9626f47e"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/msgpack/1.1.2/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "python-memcached",
+      "version": "1.62",
+      "purl": "pkg:pypi/python-memcached@1.62",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0285470599b7f593fbf3bec084daa1f483221e68c1db2cf1d846a9f7c2655103"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/python-memcached/1.62/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pyro4",
+      "version": "4.82",
+      "purl": "pkg:pypi/pyro4@4.82",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "511f5b0804e92dd77dc33adf9c947787e3f9e9c5a96b12162f0557a7c4ce21fb"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pyro4/4.82/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "selectors34",
+      "version": "1.2",
+      "purl": "pkg:pypi/selectors34@1.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "PSF-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "09f5066337f8a76fb5233f267873f89a27a17c10bf79575954894bb71686451c"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/selectors34/1.2/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pytest-celery",
+      "version": "1.3.0",
+      "purl": "pkg:pypi/pytest-celery@1.3.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bd9e5b0f594ec5de9ab97cf27e3a11c644718a761bab6b997d01800fd7394f64"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pytest-celery/1.3.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "boto3",
+      "version": "1.43.6",
+      "purl": "pkg:pypi/boto3@1.43.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e6315effaf12b890b99956e6f8e2c3000a3f64e4ee91943cec3895ce9a836afb"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/boto3/1.43.6/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "botocore",
+      "version": "1.43.6",
+      "purl": "pkg:pypi/botocore@1.43.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b1e395b347356860398da42e61c808cf1e34b6fa7180cf2b9d87d986e1a06ba0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/botocore/1.43.6/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "debugpy",
+      "version": "1.8.12",
+      "purl": "pkg:pypi/debugpy@1.8.12",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "646530b04f45c830ceae8e491ca1c9320a2d2f0efea3141487c82130aba70dce"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/debugpy/1.8.12/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "docker",
+      "version": "7.1.0",
+      "purl": "pkg:pypi/docker@7.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ad8c70e6e3f8926cb8a92619b832b4ea5299e2831c14284663184e200546fa6c"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/docker/7.1.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "kombu",
+      "version": "5.6.2",
+      "purl": "pkg:pypi/kombu@5.6.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8060497058066c6f5aed7c26d7cd0d3b574990b09de842a8c5aaed0b92cc5a55"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/kombu/5.6.2/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "psutil",
+      "version": "7.0.0",
+      "purl": "pkg:pypi/psutil@7.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7be9c3eba38beccb6495ea33afd982a44074b78f28c434a1f51cc07fd315c456"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/psutil/7.0.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pycurl",
+      "version": "7.43",
+      "purl": "pkg:pypi/pycurl@7.43",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "aa975c19b79b6aa6c0518c0cc2ae33528900478f0b500531dbcdbf05beec584c"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pycurl/7.43/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pytest-docker-tools",
+      "version": "3.1.3",
+      "purl": "pkg:pypi/pytest-docker-tools@3.1.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c7e28841839d67b3ac80ad7b345b953701d5ae61ffda97586114244292aeacc0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pytest-docker-tools/3.1.3/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "redis",
+      "version": "4.5.4",
+      "purl": "pkg:pypi/redis@4.5.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "73ec35da4da267d6847e47f68730fdd5f62e2ca69e3ef5885c6a78a9374c3893"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/redis/4.5.4/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tenacity",
+      "version": "9.0.0",
+      "purl": "pkg:pypi/tenacity@9.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "807f37ca97d62aa361264d497b0e31e92b8027044942bfa756160d908320d73b"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/tenacity/9.0.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "urllib3",
+      "version": "1.26.16",
+      "purl": "pkg:pypi/urllib3@1.26.16",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8f135f6502756bde6b2a9b28989df5fbe87c9970cecaa69041edcce7f0589b14"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/urllib3/1.26.16/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ephem",
+      "version": "4.2.1",
+      "purl": "pkg:pypi/ephem@4.2.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "920cb30369c79fde1088c2060d555ea5f8a50fdc80a9265832fd5bf195cf147f"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/ephem/4.2.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "zstandard",
+      "version": "0.25.0",
+      "purl": "pkg:pypi/zstandard@0.25.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7713e1179d162cf5c7906da876ec2ccb9c3a9dcbdffef0cc7f70c3667a205f0b"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/zstandard/0.25.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cffi",
+      "version": "1.17",
+      "purl": "pkg:pypi/cffi@1.17",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f3157624b7558b914cb039fd1af735e5e8049a87c817cc215109ad1c8779df76"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/cffi/1.17/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cffi",
+      "version": "2.0.0b",
+      "purl": "pkg:pypi/cffi@2.0.0b"
+    },
+    {
+      "type": "library",
+      "name": "numpy",
+      "version": "1.24.3",
+      "purl": "pkg:pypi/numpy@1.24.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ab344f1bf21f140adab8e47fdbc7c35a477dc01408791f8ba00d018dd0bc5155"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/numpy/1.24.3/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pandas",
+      "version": "1.5.3",
+      "purl": "pkg:pypi/pandas@1.5.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "74a3fd7e5a7ec052f183273dc7b0acd3a863edf7520f5d3a1765c04ffdb3b0b1"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pandas/1.5.3/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pillow",
+      "version": "9.4.0",
+      "purl": "pkg:pypi/pillow@9.4.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "HPND"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a1c2d7780448eb93fbcc3789bf3916aa5720d942e37945f4056680317f1cd23e"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pillow/9.4.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "olefile",
+      "version": "0.47",
+      "purl": "pkg:pypi/olefile@0.47",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "599383381a0bf3dfbd932ca0ca6515acd174ed48870cbf7fee123d698c192c1c"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/olefile/0.47/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sphinx-copybutton",
+      "version": "0.5.2",
+      "purl": "pkg:pypi/sphinx-copybutton@0.5.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4cf17c82fb9646d1bc9ca92ac280813a3b605d8c421225fd9913154103ee1fbd"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/sphinx-copybutton/0.5.2/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sphinx",
+      "version": "9.1.0",
+      "purl": "pkg:pypi/sphinx@9.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7741722357dd75f8190766926071fed3bdc211c74dd2d7d4df5404da95930ddb"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/sphinx/9.1.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ipython",
+      "version": "9.13.0",
+      "purl": "pkg:pypi/ipython@9.13.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7e834b6afc99f020e3f05966ced34792f40267d64cb1ea9043886dab0dde5967"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/ipython/9.13.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "myst-nb",
+      "version": "1.4.0",
+      "purl": "pkg:pypi/myst-nb@1.4.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c145598de62446a6fd009773dd071a40d3b76106ace780de1abdfc6961f614c2"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/myst-nb/1.4.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sphinx-book-theme",
+      "version": "1.2.0",
+      "purl": "pkg:pypi/sphinx-book-theme@1.2.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4a7ebfc7da4395309ac942ddfc38fbec5c5254c3be22195e99ad12586fbda9e3"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/sphinx-book-theme/1.2.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sphinx-examples",
+      "version": "0.0.5",
+      "purl": "pkg:pypi/sphinx-examples@0.0.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "552772a5e6de97b6ca0930125f6272a9fb7b2d875afdc02c8e2fbec9eaf93ff4"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/sphinx-examples/0.0.5/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sphinx-inline-tabs",
+      "version": "2025.12.21.14",
+      "purl": "pkg:pypi/sphinx-inline-tabs@2025.12.21.14",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c71a75800326e613fb4e410eed92a0934214741326aca9897c18018b9f968cb6"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/sphinx-inline-tabs/2025.12.21.14/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sphinx",
+      "version": "3",
+      "purl": "pkg:pypi/sphinx@3",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6a099e6faffdc3ceba99ca8c2d09982d43022245e409249375edf111caf79ed3"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/sphinx/3/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "myst-parser",
+      "version": "5.0.0",
+      "purl": "pkg:pypi/myst-parser@5.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f6f231452c56e8baa662cc352c548158f6a16fcbd6e3800fc594978002b94f3a"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/myst-parser/5.0.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sphinx-removed-in",
+      "version": "0.2.3",
+      "purl": "pkg:pypi/sphinx-removed-in@0.2.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a62dfeaa7962c5b6760b55de65ef3ed2ea83afa1a7c3416ac0bb7d3dec8fd2a6"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/sphinx-removed-in/0.2.3/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sphinxext-opengraph",
+      "version": "0.13.0",
+      "purl": "pkg:pypi/sphinxext-opengraph@0.13.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "103335d08567ad8468faf1425f575e3b698e9621f9323949a6c8b96d9793e80b"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/sphinxext-opengraph/0.13.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Sphinx",
+      "version": "6.0",
+      "purl": "pkg:pypi/sphinx@6.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "58c140ecd9aa0abbc8ff6da48a266648eac9e5bfc8e49576efd2979bf46f5961"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/Sphinx/6.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "furo",
+      "version": "2024",
+      "purl": "pkg:pypi/furo@2024"
+    },
+    {
+      "type": "library",
+      "name": "sphinx-design",
+      "version": "0.7.0",
+      "purl": "pkg:pypi/sphinx-design@0.7.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d2a3f5b19c24b916adb52f97c5f00efab4009ca337812001109084a740ec9b7a"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/sphinx-design/0.7.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sphinx",
+      "version": "8.1.0",
+      "purl": "pkg:pypi/sphinx@8.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "109454425dbf4c78ecfdd481e56f078376d077edbda29804dba05c5161c8de06"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/sphinx/8.1.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "matplotlib",
+      "version": "3",
+      "purl": "pkg:pypi/matplotlib@3",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b4e2333c98a7c2c1ff6eb930cd2b57d4b818de5437c5048802096b32f66e65f9"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/matplotlib/3/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "purl": "pkg:pypi/defusedxml@0.7.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "PSF-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1bb3032db185915b62d7c6209c5a8792be6a32ab2fedacc84e01b52c51aa3e69"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/defusedxml/0.7.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "markdown2",
+      "version": "2.5.5",
+      "purl": "pkg:pypi/markdown2@2.5.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "001547e68f6e7fcf0f1cb83f7e82f48aa7d48b2c6a321f0cd20a853a8a2d1664"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/markdown2/2.5.5/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pygments",
+      "version": "2.7.3",
+      "purl": "pkg:pypi/pygments@2.7.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ccf3acacf3782cbed4a989426012f1c535c9a90d3a7fc3f16d231b9372d2b716"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pygments/2.7.3/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "wavedrom",
+      "version": "2.0.3.post3",
+      "purl": "pkg:pypi/wavedrom@2.0.3.post3",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "327b4d5dca593c81257c202fea516f7a908747fb11527c359f034f5b7af7f47b"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/wavedrom/2.0.3.post3/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "latex2mathml",
+      "version": "3.81.0",
+      "purl": "pkg:pypi/latex2mathml@3.81.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4b959cdc3cac8686bc0e3e5aece8127dfb1b81ca1241bed8e00ef31b82bb4022"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/latex2mathml/3.81.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "packaging",
+      "version": "26.2",
+      "purl": "pkg:pypi/packaging@26.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ff452ff5a3e828ce110190feff1178bb1f2ea2281fa2075aadb987c2fb221661"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/packaging/26.2/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pyroma",
+      "version": "5.0.1",
+      "purl": "pkg:pypi/pyroma@5.0.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "703ae972e53e16be836966d03cd387906ecf32d64992345a61f2ed15805aee56"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pyroma/5.0.1/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "build",
+      "version": "0.7.0",
+      "purl": "pkg:pypi/build@0.7.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1aaadcd69338252ade4f7ec1265e1a19184bf916d84c9b7df095f423948cb89f"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/build/0.7.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "docutils",
+      "version": "0.22.4",
+      "purl": "pkg:pypi/docutils@0.22.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4db53b1fde9abecbb74d91230d32ab626d94f6badfc575d6db9194a49df29968"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/docutils/0.22.4/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "setuptools",
+      "version": "61",
+      "purl": "pkg:pypi/setuptools@61",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6221e37dc86fcdc9dad9d9eb2002e9f9798fe4aca1bf18f280e66e50c0eb7fca"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/setuptools/61/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "trove-classifiers",
+      "version": "2022.6.26",
+      "purl": "pkg:pypi/trove-classifiers@2022.6.26",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "361d6e85bcea11b90be8b4c3ab4f23ddea0c6ee566ca4a82f5f2e4318d08c1b8"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/trove-classifiers/2022.6.26/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "setuptools",
+      "version": "60",
+      "purl": "pkg:pypi/setuptools@60",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5ec2bbb534ed160b261acbbdd1b463eb3cf52a8d223d96a8ab9981f63798e85c"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/setuptools/60/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "zest.releaser",
+      "version": "9.9.0",
+      "purl": "pkg:pypi/zest.releaser@9.9.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c1d696f73f6d6c5ca804ff141273a8b8ef5d76a483c85f682282bcb75da31683"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/zest.releaser/9.9.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "flit-core",
+      "version": "3.4",
+      "purl": "pkg:pypi/flit-core@3.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "29468fa2330969167d1f5c23eb9c0661cb6dacfcd46f361a274609a7f4197530"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/flit-core/3.4/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pytest-timeout",
+      "version": "2.4.0",
+      "purl": "pkg:pypi/pytest-timeout@2.4.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7e68e90b01f9eff71332b25001f85c75495fc4e3a836701876183c4bcfd0540a"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pytest-timeout/2.4.0/"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pytest",
+      "version": "7.0.0",
+      "purl": "pkg:pypi/pytest@7.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dad48ffda394e5ad9aa3b7d7ddf339ed502e5e365b1350e0af65f4a602344b11"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://pypi.org/project/pytest/7.0.0/"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:pypi/flask@2.3.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/python-dotenv@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/click@8.1.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/gunicorn@20.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/sqlalchemy@2.0.15",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/alembic@1.11.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/psycopg2-binary@2.9.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/requests@2.28.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/httpx@0.24.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/certifi@2026.4.22",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/httpcore@0.15.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/idna@3.13",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/ruff@0.6.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/mypy@1.11.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pytest@8.3.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/sniffio@1.3.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/brotli@1.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/brotlicffi@1.2.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/cffi@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/cffi@1.17.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pygments@2.20.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/colorama@0.4.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/rich@10",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/h2@3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/socksio@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/cryptography@40.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/black@26.3.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/mypy-extensions@0.4.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/packaging@22.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pathspec@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/platformdirs@2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pytokens@0.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/tomli@1.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/typing-extensions@4.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/colorama@0.4.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/aiohttp@3.10",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/ipython@7.8.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/tokenize-rt@3.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/uvloop@0.15.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/winloop@0.5.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/ruff@0.15.12",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/mypy@2.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/typing_extensions@4.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/typing_extensions@4.14.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/mypy_extensions@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/librt@0.10.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/ast-serialize@0.3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/psutil@4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/setuptools@50",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/lxml@6.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pip@26.1.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/orjson@3.11.9",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/check-manifest@0.51",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/build@0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/setuptools@82.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/tomli@2.4.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/mock@3.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pytest@9.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/wheel@0.47.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pytest-benchmark@5.2.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pytest@8.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/py-cpuinfo@9.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/aspectlib@2.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pygal@3.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pygaljs@1.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/elasticsearch@9.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pytest-cov@7.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/coverage@7.10.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pluggy@1.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pytest@7",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/process-tests@3.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pytest-xdist@3.8.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/virtualenv@21.3.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pytest-subtests@0.15.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/attrs@19.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pytest@7.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pretend@1.0.9",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/iso8601@2.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pytest-randomly@4.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/tox@4.53.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/cachetools@7.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/filelock@3.25",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/packaging@26",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/platformdirs@4.9.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pluggy@1.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pyproject-api@1.10",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/python-discovery@1.2.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/tomli-w@1.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/tomli@2.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/typing-extensions@4.15",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/virtualenv@21.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/argcomplete@3.6.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pyjwt@2.7.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/typing-extensions@4.15.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/sphinx-rtd-theme@3.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/sphinx@6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/docutils@0.18",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/sphinxcontrib-jquery@4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/transifex-client@0.14.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/bump2version@1.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/twine@6.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/zope.interface@8.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/sphinx@9.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/repoze.sphinx.autointerface@1.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/furo@2025.12.19",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/coverage@7.13.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/zope.event@6.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/zope.testing@6.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pre-commit@4.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/cfgv@2.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/identify@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/nodeenv@0.11.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pyyaml@5.3.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/virtualenv@20.10.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/bcrypt@4.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/celery@5.2.7",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/python-consul2@0.1.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/aiohttp@3.13.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/tornado@6.5.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/twisted@25.5.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/treq@25.5.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pycouchdb@1.16.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/chardet@5.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pylibmc@1.6.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/msgpack@1.1.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/python-memcached@1.62",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pyro4@4.82",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/selectors34@1.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pytest-celery@1.3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/boto3@1.43.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/botocore@1.43.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/debugpy@1.8.12",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/docker@7.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/kombu@5.6.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/psutil@7.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pycurl@7.43",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pytest-docker-tools@3.1.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/redis@4.5.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/tenacity@9.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/urllib3@1.26.16",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/ephem@4.2.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/zstandard@0.25.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/cffi@1.17",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/cffi@2.0.0b",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/numpy@1.24.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pandas@1.5.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pillow@9.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/olefile@0.47",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/sphinx-copybutton@0.5.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/ipython@9.13.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/myst-nb@1.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/sphinx-book-theme@1.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/sphinx-examples@0.0.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/sphinx-inline-tabs@2025.12.21.14",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/sphinx@3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/myst-parser@5.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/sphinx-removed-in@0.2.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/sphinxext-opengraph@0.13.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/sphinx@6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/furo@2024",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/sphinx-design@0.7.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/sphinx@8.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/matplotlib@3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/defusedxml@0.7.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/markdown2@2.5.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pygments@2.7.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/wavedrom@2.0.3.post3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/latex2mathml@3.81.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/packaging@26.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pyroma@5.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/build@0.7.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/docutils@0.22.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/setuptools@61",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/trove-classifiers@2022.6.26",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/setuptools@60",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/zest.releaser@9.9.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/flit-core@3.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pytest-timeout@2.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pytest@7.0.0",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": []
+}

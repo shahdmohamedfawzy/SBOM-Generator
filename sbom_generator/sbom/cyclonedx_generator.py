@@ -47,13 +47,15 @@ def _make_dependencies(node: DependencyNode, seen=None) -> list:
     seen.add(purl)
     dep_entry = {
         "ref": purl,
-        "dependsOn": [_make_purl(child.package) for child in node.dependencies]
+        # deduplicate dependsOn list
+        "dependsOn": list(dict.fromkeys(
+            [_make_purl(child.package) for child in node.dependencies]
+        ))
     }
     result.append(dep_entry)
     for child in node.dependencies:
         result.extend(_make_dependencies(child, seen))
     return result
-
 
 
 def _make_flat_dependencies(packages: list) -> list:
