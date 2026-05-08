@@ -133,21 +133,25 @@ class PythonParser(BaseParser):
         if not version_constraint:
             return name, self._get_latest_version(name)
 
-        # case 1: pinned exact version ==1.0.0
+        # case 1: pinned exact version ==1.0.0 or wildcard pinned ==1.18.*
         pinned = re.search(r'==([^\s,]+)', version_constraint)
         if pinned:
-            return name, pinned.group(1)
+            version_val = pinned.group(1)
+            # handle wildcard pinned versions like ==1.18.*
+            if '*' in version_val:
+                return name, self._get_latest_version(name)
+            return name, version_val
 
         # case 2: caret ^1.2.3
         caret = re.match(r'^\^([0-9]+\.[0-9]+\.[0-9]+)', version_constraint)
         if caret:
             return name, caret.group(1)
 
-        # case 3: wildcard 1.0.*
+        # case 3: wildcard 1.0.* or 1.* or 1.18.*
         wildcard = re.match(r'^([0-9]+(?:\.[0-9]+)*)\.?\*', version_constraint)
         if wildcard:
-            base = wildcard.group(1)
-            return name, base + ".0" if base.count(".") < 2 else base
+            # fetch latest matching version from PyPI instead of storing wildcard
+            return name, self._get_latest_version(name)
 
         # case 4: tilde ~=1.2.3
         tilde = re.search(r'~=([^\s,]+)', version_constraint)
