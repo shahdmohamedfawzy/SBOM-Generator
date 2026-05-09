@@ -1,3 +1,23 @@
+"""
+cli.py
+------
+The main entry point for the SBOM Generator tool.
+
+This file wires together all four subsystems:
+  - Parsers     — extract dependencies from project directories
+  - Visualizer  — generate dependency graphs
+  - Scanner     — scan packages for CVE vulnerabilities
+  - Generator   — produce CycloneDX SBOM documents
+
+Commands available:
+  scan    — detect ecosystem and list all dependencies
+  sbom    — generate CycloneDX 1.7 SBOM (JSON + XML)
+  check   — scan for CVE vulnerabilities and generate PDF report
+  graph   — generate dependency graph (PDF or HTML)
+  full    — run everything at once
+  github  — clone a GitHub repo and run full scan on it
+"""
+
 import typer
 import os
 import json as _json
@@ -12,18 +32,36 @@ import subprocess
 import tempfile
 import shutil
 
+# Initialize the Typer CLI application
 app = typer.Typer(help="SBOM Generator — scan projects, generate SBOMs, check vulnerabilities.")
 
+# Register all available parsers — add new ecosystem parsers here to extend the tool
 PARSERS = [PythonParser(), JavaParser()]
 
 
 def _get_parsers(directory: str):
+    """
+    Auto-detect which parsers apply to the given project directory.
+
+    Runs detect() on each registered parser and returns only the ones
+    that recognize the project's ecosystem (e.g. finds requirements.txt
+    for Python, pom.xml for Java, or .py/.java files as fallback).
+    """
     matched = [p for p in PARSERS if p.detect(directory)]
     return matched
 
 
 def _print_license_warnings(all_packages: list):
-    """Check and print license warnings for all packages."""
+    """
+    Check all packages for license issues and print warnings to the console.
+
+    Flags three categories:
+      - MISSING_LICENSE: no license info found for the package
+      - COPYLEFT_LICENSE: GPL/LGPL/AGPL licenses that restrict proprietary use
+      - PROBLEMATIC_LICENSE: licenses like BUSL or SSPL with commercial restrictions
+
+    Returns the list of warnings for potential further use.
+    """
     license_warnings = flag_license_issues(all_packages)
     if license_warnings:
         typer.echo(f"\nLicense warnings ({len(license_warnings)}):")
@@ -35,12 +73,22 @@ def _print_license_warnings(all_packages: list):
 
 
 def _print_conflicts(parsers_used: list):
-    """Print any version conflicts and cycles detected during parsing."""
+    """
+    Print version conflicts and circular dependencies detected during parsing.
+
+    Version conflicts happen when two different parts of the dependency tree
+    require different versions of the same package — a common real-world problem.
+
+    Circular dependencies happen when package A depends on B which depends on A.
+    Both are detected during transitive resolution and stored on the parser instance.
+    """
     for parser in parsers_used:
+        # print version conflicts if any were found
         if hasattr(parser, 'conflicts') and parser.conflicts:
             typer.echo(f"\nVersion conflicts detected ({len(parser.conflicts)}):")
             for c in parser.conflicts:
                 typer.echo(f"  [CONFLICT] {c}")
+        # print circular dependency cycles if any were found
         if hasattr(parser, 'cycles') and parser.cycles:
             typer.echo(f"\nCircular dependencies detected ({len(parser.cycles)}):")
             for c in parser.cycles:
@@ -48,7 +96,14 @@ def _print_conflicts(parsers_used: list):
 
 
 def _save_adjacency_list(root, output: str):
-    """Build and save adjacency list to JSON file."""
+    """
+    Build and save the dependency adjacency list as a JSON file.
+
+    An adjacency list represents the graph as a dictionary where each key
+    is a package and its value is a list of its direct dependencies.
+    This is used by Member 2's graph visualization and is also a standalone
+    deliverable required by the project rubric.
+    """
     adjacency = build_adjacency_list(root)
     adj_path = os.path.join(output, "adjacency_list.json")
     with open(adj_path, "w") as f:
@@ -60,6 +115,8 @@ def _save_adjacency_list(root, output: str):
 def scan(directory: str = typer.Argument(..., help="Path to project directory")):
     """Detect ecosystem and list all dependencies."""
     directory = os.path.abspath(directory)
+
+    # auto-detect which parsers apply to this project
     matched = _get_parsers(directory)
 
     if not matched:
@@ -71,10 +128,11 @@ def scan(directory: str = typer.Argument(..., help="Path to project directory"))
         packages, _ = parser.parse(directory)
         typer.echo(f"Found {len(packages)} packages:")
         for pkg in packages:
+            # show whether each package is a direct or transitive dependency
             direct = "direct" if pkg.is_direct else "transitive"
             typer.echo(f"  {pkg.name}=={pkg.version} [{pkg.ecosystem}] ({direct})")
 
-    # print version conflicts and cycles
+    # print version conflicts and cycles detected during resolution
     _print_conflicts(matched)
 
 
@@ -94,6 +152,7 @@ def sbom(
     all_packages = []
     root = None
 
+    # run all matching parsers and collect their results
     for parser in matched:
         typer.echo(f"Parsing with {parser.__class__.__name__}...")
         pkgs, tree = parser.parse(directory)
@@ -108,12 +167,12 @@ def sbom(
     # print version conflicts and cycles
     _print_conflicts(matched)
 
-    # check license issues
+    # check and report license issues
     _print_license_warnings(all_packages)
 
     os.makedirs(output, exist_ok=True)
 
-    # generate both hierarchical and flat views
+    # generate both hierarchical (tree) and flat (list) SBOM views
     generate_json(all_packages, root, [], os.path.join(output, "sbom.json"))
     generate_json(all_packages, root, [], os.path.join(output, "sbom_flat.json"), flat=True)
     generate_xml(all_packages, root, [], os.path.join(output, "sbom.xml"))
@@ -145,11 +204,14 @@ def check(
     # print version conflicts and cycles
     _print_conflicts(matched)
 
+    # query NVD and OSV APIs for each package
     typer.echo(f"\nScanning {len(all_packages)} packages for vulnerabilities...")
     vulns = scan_all(all_packages)
     typer.echo(f"Found {len(vulns)} vulnerabilities.")
 
     os.makedirs(output, exist_ok=True)
+
+    # generate the PDF report sorted by severity (CRITICAL first)
     generate_pdf(vulns, os.path.join(output, "vulnerability_report.pdf"))
     typer.echo(f"\nReport saved to ./{output}/")
 
@@ -182,6 +244,7 @@ def graph(
     os.makedirs(output, exist_ok=True)
     typer.echo("Generating dependency graph...")
 
+    # choose output format — PDF uses matplotlib, HTML uses vis.js (interactive)
     if fmt == "html":
         output_path = os.path.join(output, "dependency_graph.html")
     else:
@@ -189,7 +252,7 @@ def graph(
 
     visualize(root, output_path)
 
-    # save adjacency list
+    # also save the adjacency list as JSON (required deliverable)
     _save_adjacency_list(root, output)
 
     typer.echo(f"\nGraph saved to ./{output}/")
@@ -211,6 +274,8 @@ def full(
 
     all_packages = []
     root = None
+
+    # parse the project with all matching ecosystem parsers
     for parser in matched:
         typer.echo(f"Parsing with {parser.__class__.__name__}...")
         pkgs, tree = parser.parse(directory)
@@ -224,22 +289,25 @@ def full(
 
     os.makedirs(output, exist_ok=True)
 
-    # print version conflicts and cycles
+    # report any version conflicts or circular dependencies
     _print_conflicts(matched)
 
-    # check license issues
+    # check and report license compliance issues
     _print_license_warnings(all_packages)
 
+    # step 1: generate CycloneDX SBOM in JSON (hierarchical + flat) and XML
     typer.echo("\nGenerating SBOM...")
     generate_json(all_packages, root, [], os.path.join(output, "sbom.json"))
     generate_json(all_packages, root, [], os.path.join(output, "sbom_flat.json"), flat=True)
     generate_xml(all_packages, root, [], os.path.join(output, "sbom.xml"))
 
+    # step 2: query CVE databases and generate PDF vulnerability report
     typer.echo("\nScanning vulnerabilities...")
     vulns = scan_all(all_packages)
     typer.echo(f"Found {len(vulns)} vulnerabilities.")
     generate_pdf(vulns, os.path.join(output, "vulnerability_report.pdf"))
 
+    # step 3: generate dependency graph colored by vulnerability severity
     typer.echo("\nGenerating dependency graph...")
     vuln_map = {v.package_name: v.severity for v in vulns}
 
@@ -250,7 +318,7 @@ def full(
 
     visualize(root, graph_path, vuln_map)
 
-    # save adjacency list
+    # step 4: save adjacency list as JSON
     _save_adjacency_list(root, output)
 
     typer.echo(f"\nAll outputs saved to ./{output}/")
@@ -266,9 +334,11 @@ def github(
     """Clone a GitHub repo and run full scan on it."""
     typer.echo(f"\nCloning {repo_url}...")
 
+    # create a temporary directory to clone into — cleaned up automatically after
     temp_dir = tempfile.mkdtemp()
 
     try:
+        # shallow clone (depth=1) for speed — we only need the latest state
         result = subprocess.run(
             ["git", "clone", "--depth=1", repo_url, temp_dir],
             capture_output=True,
@@ -281,6 +351,7 @@ def github(
 
         typer.echo(f"Cloned successfully.")
 
+        # detect which ecosystems are present in the cloned repo
         matched = _get_parsers(temp_dir)
         if not matched:
             typer.echo("No supported ecosystem detected in this repo.")
@@ -290,6 +361,8 @@ def github(
 
         all_packages = []
         root = None
+
+        # parse the cloned repo with all matching parsers
         for parser in matched:
             typer.echo(f"Parsing with {parser.__class__.__name__}...")
             pkgs, tree = parser.parse(temp_dir)
@@ -303,12 +376,11 @@ def github(
 
         os.makedirs(output, exist_ok=True)
 
-        # print version conflicts and cycles
+        # report conflicts, cycles, and license issues
         _print_conflicts(matched)
-
-        # check license issues
         _print_license_warnings(all_packages)
 
+        # generate all outputs — same as full command
         typer.echo("\nGenerating SBOM...")
         generate_json(all_packages, root, [], os.path.join(output, "sbom.json"))
         generate_json(all_packages, root, [], os.path.join(output, "sbom_flat.json"), flat=True)
@@ -336,6 +408,7 @@ def github(
         typer.echo("Done!")
 
     finally:
+        # always clean up the temp directory even if something went wrong
         shutil.rmtree(temp_dir, ignore_errors=True)
 
 

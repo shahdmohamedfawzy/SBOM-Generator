@@ -1,7 +1,18 @@
+"""
+license_utils.py — License detection, SPDX mapping, and compliance flagging.
+
+Responsible for three things:
+  1. Mapping raw license strings to official SPDX identifiers
+  2. Detecting licenses from local files (LICENSE, COPYING, SPDX headers)
+  3. Flagging packages with missing, copyleft, or problematic licenses
+"""
+
 import os
 import re
 
-# SPDX identifier mapping — maps common license strings to official SPDX IDs
+# Maps common license strings (lowercase) to their official SPDX identifiers.
+# This handles the messy reality that PyPI/Maven packages use inconsistent
+# license strings like "Apache 2.0", "apache-2.0", "Apache Software License" etc.
 SPDX_MAP = {
     "mit": "MIT",
     "apache 2.0": "Apache-2.0",
@@ -36,7 +47,8 @@ SPDX_MAP = {
     "gnu affero general public license v3": "AGPL-3.0-only",
 }
 
-# Copyleft licenses that must be flagged
+# Copyleft licenses that restrict how software can be used in proprietary products.
+# These must be flagged so teams can review before shipping.
 COPYLEFT_LICENSES = {
     "GPL-2.0-only", "GPL-2.0-or-later",
     "GPL-3.0-only", "GPL-3.0-or-later",
@@ -46,42 +58,51 @@ COPYLEFT_LICENSES = {
     "MPL-2.0", "CDDL-1.0", "EPL-1.0", "EPL-2.0",
 }
 
-# Problematic licenses
+# Licenses with commercial use restrictions — less common but worth flagging.
 PROBLEMATIC_LICENSES = {
-    "BUSL-1.1",   # Business Source License
-    "SSPL-1.0",   # Server Side Public License
-    "Commons-Clause",
+    "BUSL-1.1",       # Business Source License — restricts commercial use for a time period
+    "SSPL-1.0",       # Server Side Public License — requires open-sourcing the entire stack
+    "Commons-Clause", # Addendum that prohibits selling the software
 }
 
 
 def map_to_spdx(license_str: str) -> str:
-    """Map a license string to its official SPDX identifier."""
+    """
+    Convert a raw license string to its official SPDX identifier.
+
+    Tries exact match first, then partial match, then checks if the
+    string already looks like a valid SPDX ID. Falls back to a
+    LicenseRef- prefixed custom identifier if nothing matches.
+    """
     if not license_str:
         return "NOASSERTION"
 
     normalized = license_str.strip().lower()
 
-    # direct match
+    # try exact match against our known mappings
     if normalized in SPDX_MAP:
         return SPDX_MAP[normalized]
 
-    # partial match
+    # try partial match — handles strings like "Apache Software License, Version 2.0"
     for key, spdx_id in SPDX_MAP.items():
         if key in normalized or normalized in key:
             return spdx_id
 
-    # if it already looks like an SPDX ID return as-is
+    # if it already looks like a valid SPDX ID (e.g. "MIT", "Apache-2.0"), use it as-is
     if re.match(r'^[A-Z][A-Za-z0-9\-\.]+$', license_str.strip()):
         return license_str.strip()
 
+    # unknown format — wrap it in LicenseRef- so SBOM validators don't reject it
     return "LicenseRef-" + license_str.strip().replace(" ", "-")
 
 
 def detect_license_from_files(directory: str) -> str:
     """
-    Scan the project directory for license files and extract the license.
-    Checks: LICENSE, LICENSE.txt, LICENSE.md, COPYING, COPYING.txt
-    Also checks for SPDX headers in source files.
+    Scan a project directory for license files and extract the license type.
+
+    Checks standard license filenames first, then falls back to looking
+    for SPDX-License-Identifier headers in source files.
+    Returns an SPDX identifier string, or None if nothing is found.
     """
     license_filenames = [
         "LICENSE", "LICENSE.txt", "LICENSE.md",
@@ -89,11 +110,13 @@ def detect_license_from_files(directory: str) -> str:
         "COPYING.md", "LICENCE", "LICENCE.txt"
     ]
 
+    # check each standard license file location
     for fname in license_filenames:
         fpath = os.path.join(directory, fname)
         if os.path.exists(fpath):
             try:
                 with open(fpath, errors="ignore") as f:
+                    # only read the first 2000 chars — license text is always at the top
                     content = f.read(2000).lower()
                     detected = _detect_license_from_text(content)
                     if detected:
@@ -101,7 +124,8 @@ def detect_license_from_files(directory: str) -> str:
             except Exception:
                 pass
 
-    # check SPDX headers in source files
+    # no license file found — check for SPDX headers in source files
+    # many modern projects embed: "SPDX-License-Identifier: MIT" at the top
     for fname in os.listdir(directory):
         if fname.endswith((".py", ".java", ".js", ".ts")):
             fpath = os.path.join(directory, fname)
@@ -109,7 +133,7 @@ def detect_license_from_files(directory: str) -> str:
                 with open(fpath, errors="ignore") as f:
                     for i, line in enumerate(f):
                         if i > 10:
-                            break
+                            break  # headers are always in the first few lines
                         m = re.search(r'SPDX-License-Identifier:\s*(.+)', line)
                         if m:
                             return map_to_spdx(m.group(1).strip())
@@ -120,7 +144,10 @@ def detect_license_from_files(directory: str) -> str:
 
 
 def _detect_license_from_text(content: str) -> str:
-    """Detect license type from license file content."""
+    """
+    Identify a license type from the body text of a license file.
+    Uses keyword patterns that are unique to each license family.
+    """
     if "mit license" in content or "permission is hereby granted" in content:
         return "MIT"
     if "apache license" in content and "2.0" in content:
@@ -152,15 +179,19 @@ def _detect_license_from_text(content: str) -> str:
 
 def flag_license_issues(packages: list) -> list:
     """
-    Check all packages for license issues.
-    Returns a list of warning dicts.
+    Check all packages for license compliance issues.
+
+    Returns a list of warning dictionaries, each containing:
+      - package, version: what package has the issue
+      - issue: MISSING_LICENSE, COPYLEFT_LICENSE, or PROBLEMATIC_LICENSE
+      - message: human-readable description of the issue
     """
     warnings = []
 
     for pkg in packages:
         license_id = pkg.license
 
-        # missing license
+        # no license info at all — could be a legal risk
         if not license_id or license_id in ("NOASSERTION", "UNKNOWN", ""):
             warnings.append({
                 "package": pkg.name,
@@ -170,11 +201,11 @@ def flag_license_issues(packages: list) -> list:
             })
             continue
 
-        # map to SPDX
+        # normalize to SPDX and update the package in place
         spdx_id = map_to_spdx(license_id)
         pkg.license = spdx_id
 
-        # copyleft flag
+        # copyleft licenses restrict use in closed-source commercial products
         if spdx_id in COPYLEFT_LICENSES:
             warnings.append({
                 "package": pkg.name,
@@ -183,7 +214,7 @@ def flag_license_issues(packages: list) -> list:
                 "message": f"{pkg.name}@{pkg.version} uses copyleft license {spdx_id} — review before use in proprietary projects"
             })
 
-        # problematic flag
+        # problematic licenses have unusual commercial or distribution restrictions
         if spdx_id in PROBLEMATIC_LICENSES:
             warnings.append({
                 "package": pkg.name,
