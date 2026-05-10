@@ -2,8 +2,14 @@ typer
 requests
 toml
 lxml
+# Used by the current parsers for progress indicators during enrichment and
+# transitive dependency resolution.
+rich
 networkx
 matplotlib
+# Lets NetworkX fall back to dot-based layouts when Graphviz-compatible Python
+# bindings are available.
+pydot
 cyclonedx-bom
 jsonschema
 reportlab

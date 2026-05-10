@@ -20,13 +20,10 @@ Commands available:
 
 import typer
 import os
-import json as _json
 from parsers.python_parser import PythonParser
 from parsers.java_parser import JavaParser
-from graph.visualizer import visualize, build_adjacency_list
-from vulnerability.scanner import scan_all
-from sbom.cyclonedx_generator import generate_json, generate_xml
-from reports.pdf_reporter import generate_pdf
+from graph.graph_builder import GraphBuilder
+from graph.visualizer import visualize
 from license_utils import flag_license_issues
 import subprocess
 import tempfile
@@ -95,7 +92,7 @@ def _print_conflicts(parsers_used: list):
                 typer.echo(f"  [CYCLE] {c}")
 
 
-def _save_adjacency_list(root, output: str):
+def _save_adjacency_list(graph_obj, output: str):
     """
     Build and save the dependency adjacency list as a JSON file.
 
@@ -104,10 +101,11 @@ def _save_adjacency_list(root, output: str):
     This is used by Member 2's graph visualization and is also a standalone
     deliverable required by the project rubric.
     """
-    adjacency = build_adjacency_list(root)
     adj_path = os.path.join(output, "adjacency_list.json")
-    with open(adj_path, "w") as f:
-        _json.dump(adjacency, f, indent=2)
+    with open(adj_path, "w", encoding="utf-8") as f:
+        # Export the richer graph-builder JSON so the saved adjacency file
+        # includes metadata, depth, and direct/transitive information.
+        f.write(graph_obj.to_adjacency_json())
     typer.echo(f"Adjacency list saved to {adj_path}")
 
 
@@ -142,6 +140,10 @@ def sbom(
     output: str = typer.Option("output", help="Output directory for SBOM files"),
 ):
     """Generate CycloneDX SBOM in JSON and XML formats."""
+    # Import lazily so the graph command and CLI help still work even if SBOM
+    # generation dependencies are not installed on this machine yet.
+    from sbom.cyclonedx_generator import generate_json, generate_xml
+
     directory = os.path.abspath(directory)
     matched = _get_parsers(directory)
 
@@ -188,6 +190,11 @@ def check(
     output: str = typer.Option("output", help="Output directory for reports"),
 ):
     """Scan dependencies for CVE vulnerabilities and generate PDF report."""
+    # Import lazily so environments missing report dependencies can still use
+    # non-report commands like `scan` and `graph`.
+    from reports.pdf_reporter import generate_pdf
+    from vulnerability.scanner import scan_all
+
     directory = os.path.abspath(directory)
     matched = _get_parsers(directory)
 
@@ -220,7 +227,7 @@ def check(
 def graph(
     directory: str = typer.Argument(..., help="Path to project directory"),
     output: str = typer.Option("output", help="Output directory for graph"),
-    fmt: str = typer.Option("pdf", help="Output format: pdf or html"),
+    fmt: str = typer.Option("both", help="Output format: pdf, html, or both"),
 ):
     """Generate visual dependency graph as PDF or HTML."""
     directory = os.path.abspath(directory)
@@ -230,30 +237,51 @@ def graph(
         typer.echo("No supported ecosystem detected.")
         raise typer.Exit(1)
 
-    all_packages = []
-    root = None
+    roots = []
     for parser in matched:
         typer.echo(f"Parsing with {parser.__class__.__name__}...")
-        pkgs, tree = parser.parse(directory)
-        all_packages.extend(pkgs)
-        root = tree
+        _, tree = parser.parse(directory)
+        roots.append(tree)
 
-    # print version conflicts and cycles
-    _print_conflicts(matched)
+    # Merge parser trees into one shared graph object so statistics, conflict
+    # detection, visualization, and adjacency export all use the same source.
+    graph_obj = GraphBuilder.build_from_roots(roots)
+    stats = graph_obj.get_statistics()
+
+    typer.echo(
+        f"Graph stats: total={stats['total_packages']}, "
+        f"direct={stats['root_packages']}, "
+        f"transitive={stats['transitive_packages']}, "
+        f"max_depth={stats['max_depth']}"
+    )
+
+    if graph_obj.conflicts:
+        typer.echo(f"\nVersion conflicts detected ({len(graph_obj.conflicts)}):")
+        for pkg_name, versions in graph_obj.conflicts:
+            typer.echo(f"  [CONFLICT] {pkg_name}: {', '.join(versions)}")
+
+    if graph_obj.cycles:
+        typer.echo(f"\nCircular dependencies detected ({len(graph_obj.cycles)}):")
+        for cycle in graph_obj.cycles:
+            typer.echo(f"  [CYCLE] {' -> '.join(cycle)}")
 
     os.makedirs(output, exist_ok=True)
     typer.echo("Generating dependency graph...")
 
-    # choose output format — PDF uses matplotlib, HTML uses vis.js (interactive)
-    if fmt == "html":
-        output_path = os.path.join(output, "dependency_graph.html")
-    else:
-        output_path = os.path.join(output, "dependency_graph.pdf")
+    fmt = fmt.lower()
+    if fmt not in {"pdf", "html", "both"}:
+        typer.echo("Format must be one of: pdf, html, both")
+        raise typer.Exit(1)
 
-    visualize(root, output_path)
+    # Support both outputs in one run because the rubric and README mention
+    # PDF for static output and HTML for interactive exploration.
+    if fmt in {"pdf", "both"}:
+        visualize(graph_obj, os.path.join(output, "dependency_graph.pdf"))
+    if fmt in {"html", "both"}:
+        visualize(graph_obj, os.path.join(output, "dependency_graph.html"))
 
     # also save the adjacency list as JSON (required deliverable)
-    _save_adjacency_list(root, output)
+    _save_adjacency_list(graph_obj, output)
 
     typer.echo(f"\nGraph saved to ./{output}/")
 
@@ -262,9 +290,15 @@ def graph(
 def full(
     directory: str = typer.Argument(..., help="Path to project directory"),
     output: str = typer.Option("output", help="Output directory for all outputs"),
-    fmt: str = typer.Option("pdf", help="Graph output format: pdf or html"),
+    fmt: str = typer.Option("both", help="Graph output format: pdf, html, or both"),
 ):
     """Run everything: scan + SBOM + vulnerability check + graph."""
+    # Keep heavyweight imports local so partial workflows do not fail just by
+    # importing the CLI module.
+    from reports.pdf_reporter import generate_pdf
+    from sbom.cyclonedx_generator import generate_json, generate_xml
+    from vulnerability.scanner import scan_all
+
     directory = os.path.abspath(directory)
     matched = _get_parsers(directory)
 
@@ -273,19 +307,23 @@ def full(
         raise typer.Exit(1)
 
     all_packages = []
-    root = None
+    roots = []
 
     # parse the project with all matching ecosystem parsers
     for parser in matched:
         typer.echo(f"Parsing with {parser.__class__.__name__}...")
         pkgs, tree = parser.parse(directory)
         all_packages.extend(pkgs)
-        root = tree
+        roots.append(tree)
 
     typer.echo(f"\nTotal packages found: {len(all_packages)}")
     direct = sum(1 for p in all_packages if p.is_direct)
     transitive = sum(1 for p in all_packages if not p.is_direct)
     typer.echo(f"  Direct: {direct} | Transitive: {transitive}")
+
+    # Build the graph once here and reuse it for visualization and JSON export
+    # instead of reconstructing the dependency structure multiple times.
+    graph_obj = GraphBuilder.build_from_roots(roots)
 
     os.makedirs(output, exist_ok=True)
 
@@ -297,9 +335,12 @@ def full(
 
     # step 1: generate CycloneDX SBOM in JSON (hierarchical + flat) and XML
     typer.echo("\nGenerating SBOM...")
-    generate_json(all_packages, root, [], os.path.join(output, "sbom.json"))
-    generate_json(all_packages, root, [], os.path.join(output, "sbom_flat.json"), flat=True)
-    generate_xml(all_packages, root, [], os.path.join(output, "sbom.xml"))
+    # The existing SBOM generator expects a single root tree, so use the first
+    # parser root here while the combined graph powers Member 2 outputs.
+    primary_root = roots[0] if roots else None
+    generate_json(all_packages, primary_root, [], os.path.join(output, "sbom.json"))
+    generate_json(all_packages, primary_root, [], os.path.join(output, "sbom_flat.json"), flat=True)
+    generate_xml(all_packages, primary_root, [], os.path.join(output, "sbom.xml"))
 
     # step 2: query CVE databases and generate PDF vulnerability report
     typer.echo("\nScanning vulnerabilities...")
@@ -309,17 +350,21 @@ def full(
 
     # step 3: generate dependency graph colored by vulnerability severity
     typer.echo("\nGenerating dependency graph...")
-    vuln_map = {v.package_name: v.severity for v in vulns}
+    # Convert vulnerability results into the simple severity map expected by
+    # the visualizer so risky packages are highlighted in the graph output.
+    vuln_map = graph_obj.get_vulnerability_map(vulns)
+    fmt = fmt.lower()
+    if fmt not in {"pdf", "html", "both"}:
+        typer.echo("Format must be one of: pdf, html, both")
+        raise typer.Exit(1)
 
-    if fmt == "html":
-        graph_path = os.path.join(output, "dependency_graph.html")
-    else:
-        graph_path = os.path.join(output, "dependency_graph.pdf")
-
-    visualize(root, graph_path, vuln_map)
+    if fmt in {"pdf", "both"}:
+        visualize(graph_obj, os.path.join(output, "dependency_graph.pdf"), vuln_map)
+    if fmt in {"html", "both"}:
+        visualize(graph_obj, os.path.join(output, "dependency_graph.html"), vuln_map)
 
     # step 4: save adjacency list as JSON
-    _save_adjacency_list(root, output)
+    _save_adjacency_list(graph_obj, output)
 
     typer.echo(f"\nAll outputs saved to ./{output}/")
     typer.echo("Done!")
@@ -329,9 +374,15 @@ def full(
 def github(
     repo_url: str = typer.Argument(..., help="GitHub repository URL to scan"),
     output: str = typer.Option("output", help="Output directory for all outputs"),
-    fmt: str = typer.Option("pdf", help="Graph output format: pdf or html"),
+    fmt: str = typer.Option("both", help="Graph output format: pdf, html, or both"),
 ):
     """Clone a GitHub repo and run full scan on it."""
+    # Use lazy imports for the same reason as `full`: cloning should not make
+    # simple CLI usage depend on every optional package being installed.
+    from reports.pdf_reporter import generate_pdf
+    from sbom.cyclonedx_generator import generate_json, generate_xml
+    from vulnerability.scanner import scan_all
+
     typer.echo(f"\nCloning {repo_url}...")
 
     # create a temporary directory to clone into — cleaned up automatically after
@@ -360,19 +411,23 @@ def github(
         typer.echo(f"Detected ecosystems: {[p.__class__.__name__ for p in matched]}")
 
         all_packages = []
-        root = None
+        roots = []
 
         # parse the cloned repo with all matching parsers
         for parser in matched:
             typer.echo(f"Parsing with {parser.__class__.__name__}...")
             pkgs, tree = parser.parse(temp_dir)
             all_packages.extend(pkgs)
-            root = tree
+            roots.append(tree)
 
         typer.echo(f"\nTotal packages found: {len(all_packages)}")
         direct = sum(1 for p in all_packages if p.is_direct)
         transitive = sum(1 for p in all_packages if not p.is_direct)
         typer.echo(f"  Direct: {direct} | Transitive: {transitive}")
+
+        # Reuse the same combined graph workflow for cloned repositories so the
+        # GitHub path behaves like the local `full` command.
+        graph_obj = GraphBuilder.build_from_roots(roots)
 
         os.makedirs(output, exist_ok=True)
 
@@ -382,9 +437,10 @@ def github(
 
         # generate all outputs — same as full command
         typer.echo("\nGenerating SBOM...")
-        generate_json(all_packages, root, [], os.path.join(output, "sbom.json"))
-        generate_json(all_packages, root, [], os.path.join(output, "sbom_flat.json"), flat=True)
-        generate_xml(all_packages, root, [], os.path.join(output, "sbom.xml"))
+        primary_root = roots[0] if roots else None
+        generate_json(all_packages, primary_root, [], os.path.join(output, "sbom.json"))
+        generate_json(all_packages, primary_root, [], os.path.join(output, "sbom_flat.json"), flat=True)
+        generate_xml(all_packages, primary_root, [], os.path.join(output, "sbom.xml"))
 
         typer.echo("\nScanning vulnerabilities...")
         vulns = scan_all(all_packages)
@@ -392,17 +448,21 @@ def github(
         generate_pdf(vulns, os.path.join(output, "vulnerability_report.pdf"))
 
         typer.echo("\nGenerating dependency graph...")
-        vuln_map = {v.package_name: v.severity for v in vulns}
+        # Apply the same severity mapping here so cloned-repo graphs use the
+        # same color rules as local project scans.
+        vuln_map = graph_obj.get_vulnerability_map(vulns)
+        fmt = fmt.lower()
+        if fmt not in {"pdf", "html", "both"}:
+            typer.echo("Format must be one of: pdf, html, both")
+            raise typer.Exit(1)
 
-        if fmt == "html":
-            graph_path = os.path.join(output, "dependency_graph.html")
-        else:
-            graph_path = os.path.join(output, "dependency_graph.pdf")
-
-        visualize(root, graph_path, vuln_map)
+        if fmt in {"pdf", "both"}:
+            visualize(graph_obj, os.path.join(output, "dependency_graph.pdf"), vuln_map)
+        if fmt in {"html", "both"}:
+            visualize(graph_obj, os.path.join(output, "dependency_graph.html"), vuln_map)
 
         # save adjacency list
-        _save_adjacency_list(root, output)
+        _save_adjacency_list(graph_obj, output)
 
         typer.echo(f"\nAll outputs saved to ./{output}/")
         typer.echo("Done!")
