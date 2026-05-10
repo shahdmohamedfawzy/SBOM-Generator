@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<bom xmlns="http://cyclonedx.org/schema/bom/1.7" version="1" serialNumber="urn:uuid:85f54a2c-30bc-481d-933a-ebb09897cf0b">
+<bom xmlns="http://cyclonedx.org/schema/bom/1.7" version="1" serialNumber="urn:uuid:f01dcd5c-0c19-441e-affe-5e1e2e2563f8">
   <metadata>
-    <timestamp>2026-05-08T22:34:22.977412+00:00</timestamp>
+    <timestamp>2026-05-10T20:04:26.742474+00:00</timestamp>
     <tools>
       <tool>
         <vendor>SBOM Generator</vendor>
@@ -1903,19 +1903,19 @@
     </component>
     <component type="library">
       <name>coverage</name>
-      <version>7.13.5</version>
-      <purl>pkg:pypi/coverage@7.13.5</purl>
+      <version>7.14.0</version>
+      <purl>pkg:pypi/coverage@7.14.0</purl>
       <licenses>
         <license>
           <name>Apache-2.0</name>
         </license>
       </licenses>
       <hashes>
-        <hash alg="SHA-256">c81f6515c4c40141f83f502b07bbfa5c240ba25bbe73da7b33f1e5b6120ff179</hash>
+        <hash alg="SHA-256">057a6af2f160a85384cde4ab36f0d2777bae1057bae255f95413cdd382aa5c74</hash>
       </hashes>
       <externalReferences>
         <reference type="distribution">
-          <url>https://pypi.org/project/coverage/7.13.5/</url>
+          <url>https://pypi.org/project/coverage/7.14.0/</url>
         </reference>
       </externalReferences>
     </component>
@@ -3474,14 +3474,14 @@
       <dependency ref="pkg:pypi/sphinx@9.1.0"/>
       <dependency ref="pkg:pypi/repoze.sphinx.autointerface@1.1.0"/>
       <dependency ref="pkg:pypi/furo@2025.12.19"/>
-      <dependency ref="pkg:pypi/coverage@7.13.5"/>
+      <dependency ref="pkg:pypi/coverage@7.14.0"/>
       <dependency ref="pkg:pypi/zope.event@6.2"/>
       <dependency ref="pkg:pypi/zope.testing@6.1"/>
     </dependency>
     <dependency ref="pkg:pypi/sphinx@9.1.0"/>
     <dependency ref="pkg:pypi/repoze.sphinx.autointerface@1.1.0"/>
     <dependency ref="pkg:pypi/furo@2025.12.19"/>
-    <dependency ref="pkg:pypi/coverage@7.13.5"/>
+    <dependency ref="pkg:pypi/coverage@7.14.0"/>
     <dependency ref="pkg:pypi/zope.event@6.2"/>
     <dependency ref="pkg:pypi/zope.testing@6.1"/>
     <dependency ref="pkg:pypi/pre-commit@4.6.0">
@@ -3580,7 +3580,7 @@
       <dependency ref="pkg:pypi/sphinx-removed-in@0.2.3"/>
       <dependency ref="pkg:pypi/sphinxext-opengraph@0.13.0"/>
       <dependency ref="pkg:pypi/check-manifest@0.51"/>
-      <dependency ref="pkg:pypi/coverage@7.13.5"/>
+      <dependency ref="pkg:pypi/coverage@7.14.0"/>
       <dependency ref="pkg:pypi/defusedxml@0.7.1"/>
       <dependency ref="pkg:pypi/markdown2@2.5.5"/>
       <dependency ref="pkg:pypi/packaging@26.2"/>

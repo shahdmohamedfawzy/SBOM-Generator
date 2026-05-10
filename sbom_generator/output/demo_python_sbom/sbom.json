@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:5cb03ae0-f913-4c45-903f-037427d8491e",
+  "serialNumber": "urn:uuid:aca734a8-7d26-43c5-beea-c1e7e32088c8",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-05-08T22:34:22.038898+00:00",
+    "timestamp": "2026-05-10T20:04:25.718671+00:00",
     "tools": [
       {
         "vendor": "SBOM Generator",
@@ -2642,8 +2642,8 @@
     {
       "type": "library",
       "name": "coverage",
-      "version": "7.13.5",
-      "purl": "pkg:pypi/coverage@7.13.5",
+      "version": "7.14.0",
+      "purl": "pkg:pypi/coverage@7.14.0",
       "licenses": [
         {
           "license": {
@@ -2654,13 +2654,13 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "c81f6515c4c40141f83f502b07bbfa5c240ba25bbe73da7b33f1e5b6120ff179"
+          "content": "057a6af2f160a85384cde4ab36f0d2777bae1057bae255f95413cdd382aa5c74"
         }
       ],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://pypi.org/project/coverage/7.13.5/"
+          "url": "https://pypi.org/project/coverage/7.14.0/"
         }
       ]
     },
@@ -5033,7 +5033,7 @@
         "pkg:pypi/sphinx@9.1.0",
         "pkg:pypi/repoze.sphinx.autointerface@1.1.0",
         "pkg:pypi/furo@2025.12.19",
-        "pkg:pypi/coverage@7.13.5",
+        "pkg:pypi/coverage@7.14.0",
         "pkg:pypi/zope.event@6.2",
         "pkg:pypi/zope.testing@6.1"
       ]
@@ -5051,7 +5051,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/coverage@7.13.5",
+      "ref": "pkg:pypi/coverage@7.14.0",
       "dependsOn": []
     },
     {
@@ -5274,7 +5274,7 @@
         "pkg:pypi/sphinx-removed-in@0.2.3",
         "pkg:pypi/sphinxext-opengraph@0.13.0",
         "pkg:pypi/check-manifest@0.51",
-        "pkg:pypi/coverage@7.13.5",
+        "pkg:pypi/coverage@7.14.0",
         "pkg:pypi/defusedxml@0.7.1",
         "pkg:pypi/markdown2@2.5.5",
         "pkg:pypi/packaging@26.2",
